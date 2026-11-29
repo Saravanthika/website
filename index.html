@@ -215,70 +215,65 @@
       backdrop-filter: blur(4px);
     }
 
+/* Clean 2-per-row grid for the gold service pills over the category picture */
     #services.has-category-bg .service-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-evenly;
-      align-content: center;
-      gap: 22px 34px;
-      padding: 18px 12px 36px;
-      min-height: 300px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 22px;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 12px 32px;
+      min-height: auto;
     }
 
     #services.has-category-bg .service-tags li {
-      font-size: 1.18rem;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background: rgba(15, 15, 15, 0.72);
-      color: #f5d687;
-      border: 1px solid rgba(245, 214, 135, 0.75);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(4px);
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-
-    #services.has-category-bg .service-tags li:hover {
-      transform: translateY(-4px) scale(1.04);
-      background: rgba(212, 175, 55, 0.24);
-    }
-
-    #services.has-category-bg .service-tags li:nth-child(3n + 1) {
-      transform: translateY(-10px);
-    }
-    #services.has-category-bg .service-tags li:nth-child(3n + 2) {
-      transform: translateY(12px);
-    }
-    #services.has-category-bg .service-tags li:nth-child(4n) {
-      margin-right: 18px;
-    }
-    #services.has-category-bg .service-tags li:nth-child(3n + 1):hover,
-    #services.has-category-bg .service-tags li:nth-child(3n + 2):hover {
-      transform: translateY(-4px) scale(1.04);
-    }
-
-   .train-car-reviews {
-  border-color: #d4af37;
-  color: #f5d687;
-  font-weight: 700;
-} 
-
-#services.has-category-bg .service-tags li {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      padding: 12px 24px;
+      text-align: center;
+      padding: 14px 20px;
       border-radius: 999px;
       background: linear-gradient(135deg, #f5d687 0%, #d4af37 50%, #c59b27 100%);
       color: #0b0b0b;
       border: 1px solid #fff0b8;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
-      transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      transform: none;
+      margin-right: 0;
+      transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
     }
 
+    #services.has-category-bg .service-tags li:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Remove the old vertical stagger offsets */
+    #services.has-category-bg .service-tags li:nth-child(3n + 1),
+    #services.has-category-bg .service-tags li:nth-child(3n + 2),
+    #services.has-category-bg .service-tags li:nth-child(4n) {
+      transform: none;
+      margin-right: 0;
+    }
+
+    @media (max-width: 560px) {
+      #services.has-category-bg .service-tags {
+        gap: 12px 12px;
+      }
+      #services.has-category-bg .service-tags li {
+        font-size: 0.98rem;
+        padding: 11px 12px;
+      }
+    }
     #services.has-category-bg .service-tags li:hover {
       transform: translateY(-4px) scale(1.04);
       filter: brightness(1.08);
       box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45);
-    }    
+    } 
+
+    #services.has-category-bg .service-tags li {
+      cursor: pointer;
+    }
   </style>
 </head>
   <script>
@@ -723,6 +718,14 @@
     };
 
     document.addEventListener("DOMContentLoaded", function () {
+      // Click any service pill to open booking.html with that service pre-selected
+      document.querySelectorAll("#services .service-tags li").forEach((item) => {
+        item.title = "Click to book this service";
+        item.addEventListener("click", function () {
+          const serviceName = this.textContent.trim();
+          window.location.href = `booking.html?service=${encodeURIComponent(serviceName)}`;
+        });
+      });
       categoryCards.forEach((card) => {
         const picUrl = card.getAttribute("data-bg");
         if (picUrl) {
