@@ -535,71 +535,37 @@
     </a>
   </aside>
 
-  <script>
-    window.showCategory = function (categoryKey, clickedBtn) {
-      var cards = document.querySelectorAll(".category-card");
-      for (var i = 0; i < cards.length; i++) {
-        cards[i].classList.remove("active");
-      }
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("repu-reviews-carousel-light");
+    if (!container) return;
 
-      var panels = document.querySelectorAll(".category-panel");
-      for (var j = 0; j < panels.length; j++) {
-        panels[j].classList.remove("active");
-      }
+    let timer = null;
 
-      var activeBtn = clickedBtn || document.querySelector('.category-card[data-category="' + categoryKey + '"]');
-      if (activeBtn) {
-        activeBtn.classList.add("active");
-      }
-
-      var grid = document.getElementById("categoryCardsGrid");
-      if (grid) {
-        grid.style.display = "none";
-      }
-
-      var section = document.getElementById("services");
-      var pngMap = {
-        hair: "images/hairs.png",
-        skin: "images/skins.png",
-        makeup: "images/makeups.png",
-        chemical: "images/chemicals.png"
-      };
-      var bgImg = (activeBtn && activeBtn.getAttribute("data-bg")) || pngMap[categoryKey];
-
-      if (section && bgImg) {
-        section.style.backgroundImage = 'url("' + bgImg + '")';
-        section.classList.add("has-category-bg");
-      }
-
-      var targetPanel = document.getElementById("cat-" + categoryKey);
-      if (targetPanel) {
-        targetPanel.classList.add("active");
-        try {
-          targetPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        } catch (err) {
-          targetPanel.scrollIntoView();
+    const startAutoSlide = () => {
+      stopAutoSlide();
+      timer = setInterval(() => {
+        // Looks for the next button inside the RepU carousel
+        const nextBtn = container.querySelector(
+          'button[aria-label*="next" i], button[aria-label*="right" i], .repu-next, [class*="next"]'
+        );
+        if (nextBtn && !nextBtn.disabled) {
+          nextBtn.click();
         }
-      }
+      }, 4000);
     };
 
-    window.resetCategoriesView = function () {
-  var grid = document.getElementById("categoryCardsGrid");
-  var section = document.getElementById("services");
-  var panels = document.querySelectorAll(".category-panel");
+    const stopAutoSlide = () => {
+      if (timer) clearInterval(timer);
+    };
 
-  for (var j = 0; j < panels.length; j++) {
-    panels[j].classList.remove("active");
-  }
+    container.addEventListener("mouseenter", stopAutoSlide);
+    container.addEventListener("mouseleave", startAutoSlide);
 
-  if (grid) {
-    grid.style.display = "";
-  }
-  if (section) {
-    section.style.backgroundImage = "";
-    section.classList.remove("has-category-bg");
-  }
-};
-  </script>
+    // Wait briefly so RepU finishes rendering its inner buttons
+    setTimeout(startAutoSlide, 1500);
+  });
+</script>
   <script src="js/main.js?v=6"></script> 
 </body>
 </html>
