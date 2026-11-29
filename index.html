@@ -552,8 +552,10 @@
       <img src="images/whatapp.png" alt="WhatsApp" style="width: 100%; height: 100%; object-fit: cover; display: block;">
     </a>
   </aside>
-<script>
+<script> 
+
   (function () {
+    const grid = document.getElementById("categoryCardsGrid");
     const categoryCards = document.querySelectorAll("#categoryCardsGrid .category-card");
     const panels = document.querySelectorAll("#services .category-panel");
     const servicesSection = document.getElementById("services");
@@ -581,11 +583,18 @@
       });
 
       const bgUrl = activeCard ? activeCard.getAttribute("data-bg") : "";
-      if (servicesSection) {
-        if (catKey && bgUrl) {
+
+      if (catKey && bgUrl) {
+        // Hide the 4 category cards while viewing a single category
+        if (grid) grid.style.display = "none";
+        if (servicesSection) {
           servicesSection.classList.add("has-category-bg");
           servicesSection.style.backgroundImage = `url("${bgUrl}")`;
-        } else {
+        }
+      } else {
+        // Restore the 4 category cards when "All Categories" is clicked
+        if (grid) grid.style.display = "";
+        if (servicesSection) {
           servicesSection.classList.remove("has-category-bg");
           servicesSection.style.backgroundImage = "";
         }
@@ -603,6 +612,9 @@
     window.resetCategoriesView = function () {
       const firstCard = document.querySelector("#categoryCardsGrid .category-card");
       selectCategory(null, firstCard);
+      if (grid) {
+        grid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     };
 
     document.addEventListener("DOMContentLoaded", function () {
@@ -640,8 +652,8 @@
       setTimeout(startAutoSlide, 1500);
     });
   })();
-</script>
 
+</script>
   <script src="js/main.js?v=6"></script> 
 </body>
 </html>
