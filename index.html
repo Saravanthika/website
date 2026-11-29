@@ -536,15 +536,12 @@
       <img src="images/whatapp.png" alt="WhatsApp" style="width: 100%; height: 100%; object-fit: cover; display: block;">
     </a>
   </aside>
-
 <script>
-  <script>
   (function () {
     const categoryCards = document.querySelectorAll("#categoryCardsGrid .category-card");
     const panels = document.querySelectorAll("#services .category-panel");
     const servicesSection = document.getElementById("services");
 
-    // Sets a card's picture using data-bg if present, or falls back to its current background
     function applyCardPicture(card, isActive) {
       const picUrl = card.getAttribute("data-bg");
       if (picUrl) {
@@ -553,73 +550,82 @@
       card.classList.toggle("active", isActive);
     }
 
-    // Make all category cards show their pictures cleanly at full card size
-    categoryCards.forEach((card) => {
-      applyCardPicture(card, card.classList.contains("active"));
+    function selectCategory(catKey, clickedCard) {
+      let activeCard = clickedCard || null;
+      if (!activeCard && catKey) {
+        activeCard = document.querySelector(`#categoryCardsGrid .category-card[data-category="${catKey}"]`);
+      }
 
-      card.addEventListener("click", function () {
-        const catKey = card.getAttribute("data-category");
-        const bgUrl = card.getAttribute("data-bg");
+      categoryCards.forEach((card) => {
+        applyCardPicture(card, card === activeCard);
+      });
 
-        categoryCards.forEach((c) => {
-          applyCardPicture(c, c === card);
-        });
+      panels.forEach((panel) => {
+        panel.classList.toggle("active", Boolean(catKey) && panel.id === `cat-${catKey}`);
+      });
 
-        panels.forEach((panel) => {
-          panel.classList.toggle("active", panel.id === `cat-${catKey}`);
-        });
-
-        if (servicesSection && bgUrl) {
+      const bgUrl = activeCard ? activeCard.getAttribute("data-bg") : "";
+      if (servicesSection) {
+        if (catKey && bgUrl) {
           servicesSection.classList.add("has-category-bg");
           servicesSection.style.backgroundImage = `url("${bgUrl}")`;
+        } else {
+          servicesSection.classList.remove("has-category-bg");
+          servicesSection.style.backgroundImage = "";
         }
-      });
-    });
+      }
+    }
 
-    // Optional helper if you click "All Categories"
-    window.resetCategoryPictures = function () {
-      categoryCards.forEach((c, idx) => {
-        applyCardPicture(c, idx === 0);
-      });
-      panels.forEach((panel) => panel.classList.remove("active"));
-      if (servicesSection) {
-        servicesSection.classList.remove("has-category-bg");
-        servicesSection.style.backgroundImage = "";
+    window.showCategory = function (catKey, el) {
+      selectCategory(catKey, el);
+      const panel = document.getElementById(`cat-${catKey}`);
+      if (panel) {
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     };
+
+    window.resetCategoriesView = function () {
+      const firstCard = document.querySelector("#categoryCardsGrid .category-card");
+      selectCategory(null, firstCard);
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      categoryCards.forEach((card) => {
+        const picUrl = card.getAttribute("data-bg");
+        if (picUrl) {
+          card.style.backgroundImage = `url("${picUrl}")`;
+        }
+      });
+
+      const container = document.getElementById("repu-reviews-carousel-light");
+      if (!container) return;
+
+      let timer = null;
+
+      const startAutoSlide = () => {
+        stopAutoSlide();
+        timer = setInterval(() => {
+          const nextBtn = container.querySelector(
+            'button[aria-label*="next" i], button[aria-label*="right" i], .repu-next, [class*="next"]'
+          );
+          if (nextBtn && !nextBtn.disabled) {
+            nextBtn.click();
+          }
+        }, 4000);
+      };
+
+      const stopAutoSlide = () => {
+        if (timer) clearInterval(timer);
+      };
+
+      container.addEventListener("mouseenter", stopAutoSlide);
+      container.addEventListener("mouseleave", startAutoSlide);
+
+      setTimeout(startAutoSlide, 1500);
+    });
   })();
 </script>
-  
-  document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("repu-reviews-carousel-light");
-    if (!container) return;
 
-    let timer = null;
-
-    const startAutoSlide = () => {
-      stopAutoSlide();
-      timer = setInterval(() => {
-        // Looks for the next button inside the RepU carousel
-        const nextBtn = container.querySelector(
-          'button[aria-label*="next" i], button[aria-label*="right" i], .repu-next, [class*="next"]'
-        );
-        if (nextBtn && !nextBtn.disabled) {
-          nextBtn.click();
-        }
-      }, 4000);
-    };
-
-    const stopAutoSlide = () => {
-      if (timer) clearInterval(timer);
-    };
-
-    container.addEventListener("mouseenter", stopAutoSlide);
-    container.addEventListener("mouseleave", startAutoSlide);
-
-    // Wait briefly so RepU finishes rendering its inner buttons
-    setTimeout(startAutoSlide, 1500);
-  });
-</script>
   <script src="js/main.js?v=6"></script> 
 </body>
 </html>
