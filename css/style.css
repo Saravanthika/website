@@ -353,9 +353,28 @@ body {
     transform: translate3d(-50%, 0, 0);
   }
 }
+.neat-rotator-frame .neat-slide img {
+  max-height: 220px;
+  width: auto;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
 
-.neat-rotator-section {
-  position: relative !important;
+.train-set {
+  align-items: center;
+}
+
+.train-engine,
+.train-car {
+  min-height: 84px;
+  max-height: 150px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  box-sizing: border-box;
+}
   overflow: hidden !important;
   display: flex !important;
   align-items: center !important;
