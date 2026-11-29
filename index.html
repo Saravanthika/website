@@ -175,6 +175,87 @@
       font-weight: 600;
     }
 
+    #services.has-category-bg .service-tags li {
+      background: rgba(245, 214, 135, 0.16);
+      color: #f5d687;
+      border: 1px solid rgba(245, 214, 135, 0.7);
+      font-weight: 600;
+    }
+
+    /* 👇 PASTE THE NEW SCATTERED / LARGER SERVICES CSS RIGHT HERE 👇 */
+    #services.has-category-bg > .container {
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #services.has-category-bg .category-panel.active {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 12px 0 24px;
+      margin-top: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #services.has-category-bg .panel-header-row {
+      border-bottom: none;
+      margin-bottom: 24px;
+    }
+
+    #services.has-category-bg .category-panel h3 {
+      font-size: 1.75rem;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    #services.has-category-bg .back-to-cats-btn {
+      background: rgba(15, 15, 15, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    #services.has-category-bg .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-evenly;
+      align-content: center;
+      gap: 22px 34px;
+      padding: 18px 12px 36px;
+      min-height: 300px;
+    }
+
+    #services.has-category-bg .service-tags li {
+      font-size: 1.18rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(15, 15, 15, 0.72);
+      color: #f5d687;
+      border: 1px solid rgba(245, 214, 135, 0.75);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    #services.has-category-bg .service-tags li:hover {
+      transform: translateY(-4px) scale(1.04);
+      background: rgba(212, 175, 55, 0.24);
+    }
+
+    #services.has-category-bg .service-tags li:nth-child(3n + 1) {
+      transform: translateY(-10px);
+    }
+    #services.has-category-bg .service-tags li:nth-child(3n + 2) {
+      transform: translateY(12px);
+    }
+    #services.has-category-bg .service-tags li:nth-child(4n) {
+      margin-right: 18px;
+    }
+    #services.has-category-bg .service-tags li:nth-child(3n + 1):hover,
+    #services.has-category-bg .service-tags li:nth-child(3n + 2):hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+
    .train-car-reviews {
   border-color: #d4af37;
   color: #f5d687;
@@ -583,22 +664,29 @@
       });
 
       const bgUrl = activeCard ? activeCard.getAttribute("data-bg") : "";
+      const heading = document.getElementById("categoriesHeading");
+      const helper = document.getElementById("categoriesHelperText");
 
       if (catKey && bgUrl) {
-        // Hide the 4 category cards while viewing a single category
+        // Hide the 4 category cards, heading, and helper text while viewing a category
         if (grid) grid.style.display = "none";
+        if (heading) heading.style.display = "none";
+        if (helper) helper.style.display = "none";
         if (servicesSection) {
           servicesSection.classList.add("has-category-bg");
           servicesSection.style.backgroundImage = `url("${bgUrl}")`;
         }
       } else {
-        // Restore the 4 category cards when "All Categories" is clicked
+        // Restore the 4 category cards, heading, and helper text on "All Categories"
         if (grid) grid.style.display = "";
+        if (heading) heading.style.display = "";
+        if (helper) helper.style.display = "";
         if (servicesSection) {
           servicesSection.classList.remove("has-category-bg");
           servicesSection.style.backgroundImage = "";
         }
       }
+    }
     }
 
     window.showCategory = function (catKey, el) {
