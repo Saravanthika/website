@@ -295,6 +295,28 @@
       font-weight: 400 !important;
       color: #d4af37 !important;
     }
+
+   /* Navbar logo image in place of text brand mark */
+    .brand-logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .navbar-logo-img {
+      display: block;
+      height: 44px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 560px) {
+      .navbar-logo-img {
+        height: 36px;
+        max-width: 175px;
+      }
+    } 
   </style>
 </head>
 <body>
@@ -354,16 +376,15 @@
     })();
   </script>
 
-  <header class="site-topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand-mark" aria-label="TONI&amp;GUY R.S. Puram Home">
-        <span class="brand-title">TONI&amp;GUY</span>
-        <span class="brand-sub">R.S. PURAM</span>
-      </a>
-      <a href="booking.html" class="topbar-book-btn">Book Now</a>
-    </div>
-  </header>
-
+<header class="site-topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand-mark brand-logo-link" aria-label="TONI&amp;GUY R.S. Puram Home">
+      <img src="images/logo-rspuram.png" alt="TONI&amp;GUY R.S. Puram Hairdressing" class="navbar-logo-img" />
+    </a>
+    <a href="booking.html" class="topbar-book-btn">Book Now</a>
+  </div>
+</header>
+  
   <section class="hero-slider" id="top" aria-label="Salon Showcase">
     <div class="slides-track">
       <!-- Slide 1 -->
