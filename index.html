@@ -538,6 +538,58 @@
   </aside>
 
 <script>
+  <script>
+  (function () {
+    const categoryCards = document.querySelectorAll("#categoryCardsGrid .category-card");
+    const panels = document.querySelectorAll("#services .category-panel");
+    const servicesSection = document.getElementById("services");
+
+    // Sets a card's picture using data-bg if present, or falls back to its current background
+    function applyCardPicture(card, isActive) {
+      const picUrl = card.getAttribute("data-bg");
+      if (picUrl) {
+        card.style.backgroundImage = `url("${picUrl}")`;
+      }
+      card.classList.toggle("active", isActive);
+    }
+
+    // Make all category cards show their pictures cleanly at full card size
+    categoryCards.forEach((card) => {
+      applyCardPicture(card, card.classList.contains("active"));
+
+      card.addEventListener("click", function () {
+        const catKey = card.getAttribute("data-category");
+        const bgUrl = card.getAttribute("data-bg");
+
+        categoryCards.forEach((c) => {
+          applyCardPicture(c, c === card);
+        });
+
+        panels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `cat-${catKey}`);
+        });
+
+        if (servicesSection && bgUrl) {
+          servicesSection.classList.add("has-category-bg");
+          servicesSection.style.backgroundImage = `url("${bgUrl}")`;
+        }
+      });
+    });
+
+    // Optional helper if you click "All Categories"
+    window.resetCategoryPictures = function () {
+      categoryCards.forEach((c, idx) => {
+        applyCardPicture(c, idx === 0);
+      });
+      panels.forEach((panel) => panel.classList.remove("active"));
+      if (servicesSection) {
+        servicesSection.classList.remove("has-category-bg");
+        servicesSection.style.backgroundImage = "";
+      }
+    };
+  })();
+</script>
+  
   document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("repu-reviews-carousel-light");
     if (!container) return;
