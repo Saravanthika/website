@@ -1806,15 +1806,43 @@ header .logo img,
   >
     Get Directions on Google Maps
   </a>
+<div class="tg-location-cta-wrap">
+  <a
+    href="https://www.google.com/maps/search/?api=1&query=1415-A+Lawley+Road+Junction+Thadagam+Road+RS+Puram+Coimbatore+641002"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="tg-directions-btn"
+  >
+    Get Directions on Google Maps
+  </a>
 
-  <div class="tg-location-block" id="tgLocationBlock">
-    <p class="tg-location-title">TONI&amp;GUY R.S. Puram</p>
-    <p class="tg-location-address">
-      Lawley Road Junction, Thadagam Main Road, above Aaradhana Bakery, R.S. Puram, Coimbatore, Tamil Nadu
-    </p>
-    <p class="tg-location-parking">
-      Client parking available on Cowley Brown Road opposite the salon.
-    </p>
+  <div class="tg-map-card" id="tgLocationBlock">
+    <button
+      type="button"
+      class="tg-map-header"
+      id="tgMapToggleBtn"
+      aria-expanded="true"
+      aria-controls="tgMapCollapsibleBody"
+    >
+      <span class="tg-map-heading">Location</span>
+      <span class="tg-map-chevron" id="tgMapChevron" aria-hidden="true">&#8963;</span>
+    </button>
+
+    <div class="tg-map-collapsible" id="tgMapCollapsibleBody">
+      <div class="tg-map-frame-wrap">
+        <iframe
+          class="tg-map-iframe"
+          title="TONI&GUY R.S. Puram Location Map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=1415-A,+Lawley+Road+Junction,+Thadagam+Road,+R.S.+Puram,+Coimbatore,+Tamil+Nadu+641002&output=embed"
+        ></iframe>
+      </div>
+
+      <p class="tg-map-address">
+        1415-A, Lawley Road Junction Thadagam Road,, R.S. Puram, Coimbatore, Tamil Nadu 641002, India
+      </p>
+    </div>
   </div>
 </div>
 
@@ -1824,6 +1852,8 @@ header .logo img,
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
+    width: 100%;
+    max-width: 720px;
   }
 
   .tg-directions-btn {
@@ -1845,37 +1875,99 @@ header .logo img,
     color: #ffffff;
   }
 
-  .tg-location-block {
+  .tg-map-card {
     width: 100%;
-    padding: 14px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 10px;
-    background: #111111;
-    color: #ffffff;
+    background: #ffffff;
+    color: #202124;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     box-sizing: border-box;
   }
 
-  .tg-location-title {
-    margin: 0 0 6px;
-    font-family: "Montserrat", sans-serif;
+  .tg-map-header {
+    width: 100%;
+    padding: 14px 18px;
+    background: #ffffff;
+    color: #202124;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .tg-map-heading {
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 500;
+    color: #202124;
   }
 
-  .tg-location-address,
-  .tg-location-parking {
-    margin: 0 0 4px;
-    font-size: 0.9rem;
+  .tg-map-chevron {
+    font-size: 1.1rem;
+    line-height: 1;
+    color: #5f6368;
+    transition: transform 0.2s ease;
+  }
+
+  .tg-map-header[aria-expanded="false"] .tg-map-chevron {
+    transform: rotate(180deg);
+  }
+
+  .tg-map-collapsible[hidden] {
+    display: none;
+  }
+
+  .tg-map-frame-wrap {
+    width: 100%;
+    height: 285px;
+    background: #eaeaea;
+  }
+
+  .tg-map-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .tg-map-address {
+    margin: 0;
+    padding: 12px 16px 14px;
+    font-size: 0.88rem;
     line-height: 1.45;
-    color: #dddddd;
+    color: #3c4043;
+    background: #ffffff;
   }
 
-  .tg-location-parking {
-    margin-bottom: 0;
-    color: #bbbbbb;
+  @media (max-width: 520px) {
+    .tg-map-frame-wrap {
+      height: 230px;
+    }
+
+    .tg-map-address {
+      font-size: 0.82rem;
+    }
   }
 </style>
 
+<script>
+  (function () {
+    const toggleBtn = document.getElementById("tgMapToggleBtn");
+    const collapsibleBody = document.getElementById("tgMapCollapsibleBody");
+
+    if (!toggleBtn || !collapsibleBody) return;
+
+    toggleBtn.addEventListener("click", () => {
+      const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+      toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+      collapsibleBody.hidden = isExpanded;
+    });
+  })();
+</script>
+  
           <h3 style="margin-top: 22px;">Parking</h3>
           <p>Parking is available on <strong>Cowley Brown Road</strong>, opposite our salon.</p>
         </div>
@@ -1887,9 +1979,7 @@ header .logo img,
           <h3 style="margin-top: 22px;">Contact</h3>
           <p><a href="tel:+919500839097" style="color: inherit; text-decoration: none; font-weight: 600;">+91 95008 39097</a></p>
 
-          <a id="whatsappSectionBtn" href="https://wa.me/919500839097" class="btn-primary" target="_blank" rel="noopener">Message on WhatsApp</a>
-
-          <div class="salon-social-block">
+         
             <div class="social-btn-group">
               <a href="https://wa.me/919500839097" target="_blank" rel="noopener noreferrer" class="social-action-btn" aria-label="WhatsApp 9500839097">
                 <img src="images/whatapp.png" alt="WhatsApp" class="social-icon-img" />
