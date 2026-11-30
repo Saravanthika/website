@@ -966,7 +966,7 @@ header .logo img,
   </div>
 </section>
 
-  <!-- Add this inside your <head> if not already present -->
+<!-- Add this inside your <head> if not already present -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -994,7 +994,7 @@ header .logo img,
 
     <!-- 2. Script headline -->
     <p class="tg-font-priscillia tg-bonus-headline">
-      you unlocked a speicel bounes
+      you unlocked a special bonus
     </p>
 
     <!-- 3. Uppercase tracked sub-line -->
@@ -1007,7 +1007,7 @@ header .logo img,
 
     <!-- 4. Offer line -->
     <p class="tg-offer-prompt">
-      you have chance to win up to 5000 ruppes off .Ary yoiu ready ?
+      you have a chance to win up to 5000 rupees off. Are you ready?
     </p>
 
     <!-- Blank line -->
@@ -1015,7 +1015,7 @@ header .logo img,
 
     <!-- 5. Single-spin rule -->
     <p class="tg-spin-note">
-      *you canonly spin once
+      *you can only spin once
     </p>
 
     <!-- 6. Phone number input + TRY LUCK button -->
@@ -1274,9 +1274,12 @@ header .logo img,
   }
 </style>
 
-<script>
+ <script>
   (function () {
-    const STORAGE_KEY = "tg_rs_puram_bonus_spun_v1";
+    const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
+    const SPIN_STATE_KEY = "tg_rs_puram_bonus_spin_state_v1";
+    const OFFERS_BY_PHONE_KEY = "tg_rs_puram_won_offers_v1";
+    const SALON_WHATSAPP_NUMBER = "919500839097";
     const SLICES = [
       "5% OFF",
       "10% OFF",
@@ -1303,15 +1306,96 @@ header .logo img,
 
     if (!section || !canvas || !form || !phoneInput || !tryLuckBtn) return;
 
-    if (localStorage.getItem(STORAGE_KEY) === "true") {
+    function getSpinState() {
+      try {
+        return JSON.parse(localStorage.getItem(SPIN_STATE_KEY) || "null");
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function isWithin24HourCooldown() {
+      const state = getSpinState();
+      if (!state || !state.expiresAt) return false;
+
+      if (Date.now() < state.expiresAt) {
+        return true;
+      }
+
+      // 24 hours have passed: clear expired cooldown so it reappears
+      localStorage.removeItem(SPIN_STATE_KEY);
+      return false;
+    }
+
+    function record24HourCooldown(phone, offerText) {
+      const now = Date.now();
+      const state = {
+        spunAt: now,
+        expiresAt: now + COOLDOWN_MS,
+        phone: phone,
+        offer: offerText
+      };
+      localStorage.setItem(SPIN_STATE_KEY, JSON.stringify(state));
+    }
+
+    // Hide if still within 24 hours; reappear automatically once 24 hours have passed
+    if (isWithin24HourCooldown()) {
       section.classList.add("is-spun-out");
       return;
+    } else {
+      section.classList.remove("is-spun-out");
     }
 
     if (closeBtn) {
       closeBtn.addEventListener("click", () => {
         section.classList.add("is-spun-out");
       });
+    }
+
+    function normalizePhone(val) {
+      const digits = (val || "").replace(/\D/g, "");
+      return digits.length > 10 ? digits.slice(-10) : digits;
+    }
+
+    function saveWonOfferForPhone(rawPhone, offerText) {
+      const phone = normalizePhone(rawPhone);
+      if (!phone) return null;
+
+      let existing = {};
+      try {
+        existing = JSON.parse(localStorage.getItem(OFFERS_BY_PHONE_KEY) || "{}");
+      } catch (err) {
+        existing = {};
+      }
+
+      if (existing[phone]) {
+        return existing[phone];
+      }
+
+      const record = {
+        offer: offerText,
+        phone: phone,
+        wonAt: new Date().toISOString(),
+        usedOnce: false
+      };
+
+      existing[phone] = record;
+      localStorage.setItem(OFFERS_BY_PHONE_KEY, JSON.stringify(existing));
+      return record;
+    }
+
+    function openWhatsAppForSpin(phone, offerText) {
+      const message =
+        `TONI&GUY R.S. Puram Spin Bonus\n` +
+        `Customer Number: ${phone}\n` +
+        `Won Offer: ${offerText}\n` +
+        `Usage: One-time booking offer`;
+
+      const waUrl = `https://wa.me/${SALON_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = waUrl;
+      }
     }
 
     const ctx = canvas.getContext("2d");
@@ -1407,8 +1491,18 @@ header .logo img,
       statusMsg.textContent = "Spinning...";
 
       setTimeout(() => {
-        localStorage.setItem(STORAGE_KEY, "true");
-        statusMsg.textContent = `You got ${SLICES[winningIndex]}!`;
+        const phone = normalizePhone(phoneInput.value);
+        const wonOffer = SLICES[winningIndex];
+        const saved = saveWonOfferForPhone(phone, wonOffer) || {
+          phone,
+          offer: wonOffer,
+          usedOnce: false
+        };
+
+        record24HourCooldown(phone, saved.offer);
+        statusMsg.textContent = `You got ${saved.offer} for ${phone}! Opening WhatsApp...`;
+        openWhatsAppForSpin(phone, saved.offer);
+
         wheelStage.classList.add("is-hiding");
 
         setTimeout(() => {
@@ -1418,7 +1512,8 @@ header .logo img,
       }, 4300);
     });
   })();
-</script>
+</script> 
+  
   
   <section class="hero-slider" id="top" aria-label="Salon Showcase">
     <div class="slides-track">
