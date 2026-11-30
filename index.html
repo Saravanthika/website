@@ -929,7 +929,7 @@ header .logo img,
     <div class="strip-train-loop">
       <!-- First Train Set -->
       <div class="train-set">
-        <!-- Smoke streaming backward above this train's coaches only -->
+        <!-- Smoke streaming forward above this train's coaches -->
         <div class="tg-coach-smoke-lane" aria-hidden="true">
           <span class="tg-smoke-puff tg-smoke-puff--1">
             <span class="tg-smoke-cloud"></span>
@@ -1055,13 +1055,13 @@ header .logo img,
   .tg-train-with-smoke .tg-smoke-puff {
     position: absolute;
     top: 18px;
-    left: 120px;
+    left: 40px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transform: translate3d(0, 8px, 0) scale(0.55);
-    animation: tgSmokeBackwardInSet 5.6s linear infinite;
+    transform: translate3d(0px, 8px, 0) scale(0.55);
+    animation: tgSmokeForwardOverCoaches 5.6s linear infinite;
   }
 
   .tg-train-with-smoke .tg-smoke-cloud {
@@ -1121,7 +1121,7 @@ header .logo img,
   .tg-train-with-smoke .tg-smoke-puff--3 { animation-delay: 2.8s; }
   .tg-train-with-smoke .tg-smoke-puff--4 { animation-delay: 4.2s; }
 
-  @keyframes tgSmokeBackwardInSet {
+  @keyframes tgSmokeForwardOverCoaches {
     0% {
       opacity: 0;
       transform: translate3d(0px, 12px, 0) scale(0.55);
@@ -1129,22 +1129,22 @@ header .logo img,
     }
     12% {
       opacity: 0.94;
-      transform: translate3d(-90px, -6px, 0) scale(0.88);
+      transform: translate3d(90px, -6px, 0) scale(0.88);
       filter: blur(0.6px);
     }
     55% {
       opacity: 0.84;
-      transform: translate3d(-380px, -14px, 0) scale(1.02);
+      transform: translate3d(380px, -14px, 0) scale(1.02);
       filter: blur(1px);
     }
     85% {
       opacity: 0.35;
-      transform: translate3d(-580px, -10px, 0) scale(1.14);
+      transform: translate3d(580px, -10px, 0) scale(1.14);
       filter: blur(2px);
     }
     100% {
       opacity: 0;
-      transform: translate3d(-720px, -4px, 0) scale(1.24);
+      transform: translate3d(720px, -4px, 0) scale(1.24);
       filter: blur(3.5px);
     }
   }
@@ -1155,7 +1155,7 @@ header .logo img,
     }
 
     .tg-train-with-smoke .tg-smoke-puff {
-      left: 75px;
+      left: 24px;
     }
 
     .tg-train-with-smoke .tg-smoke-cloud {
