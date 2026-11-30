@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg-page: #0c0c0d;
-      --bg-card: #121214;
+      --bg-card: rgba(18, 18, 20, 0.92);
       --bg-pill: #151518;
       --border-subtle: rgba(212, 175, 55, 0.22);
       --border-pill: rgba(255, 255, 255, 0.14);
@@ -25,15 +25,49 @@
     }
 
     body {
+      position: relative;
       margin: 0;
       min-height: 100vh;
       background: var(--bg-page);
       color: var(--text-main);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       padding: 40px 18px 64px;
+      overflow-x: hidden;
+    }
+
+    /* 12 TG.png tiles distributed across the background */
+    .tg-bg-twelve-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 28px;
+      padding: 28px;
+    }
+
+    .tg-bg-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.08;
+    }
+
+    .tg-bg-tile img {
+      max-width: 110px;
+      max-height: 110px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(100%) brightness(1.4);
+      user-select: none;
     }
 
     .booking-wrap {
+      position: relative;
+      z-index: 1;
       max-width: 980px;
       margin: 0 auto;
     }
@@ -91,6 +125,7 @@
 
     .booking-panel {
       background: var(--bg-card);
+      backdrop-filter: blur(4px);
       border: 1px solid var(--border-subtle);
       padding: 32px 28px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
@@ -253,7 +288,53 @@
       min-height: 20px;
     }
 
+    .selected-services-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 46px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(212, 175, 55, 0.5);
+      margin: 10px 0 6px;
+    }
+
+    .selected-chip {
+      background: linear-gradient(135deg, #f5d687 0%, #d4af37 55%, #c59b27 100%);
+      color: #0b0b0b;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease;
+    }
+
+    .selected-chip:hover {
+      transform: scale(1.03);
+    }
+
+    .remove-hint {
+      font-size: 0.85rem;
+      color: #c9b47c;
+      margin: 0 0 14px;
+    }
+
     @media (max-width: 680px) {
+      .tg-bg-twelve-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .tg-bg-tile img {
+        max-width: 78px;
+        max-height: 78px;
+      }
+
       .booking-panel {
         padding: 22px 16px;
       }
@@ -263,74 +344,25 @@
         grid-template-columns: 1fr;
       }
     }
-
-    .booking-services-box {
-    background: #141414;
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    border-radius: 14px;
-    padding: 18px;
-    margin-bottom: 20px;
-  }
-
-  .selected-services-tray {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    min-height: 46px;
-    padding: 12px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px dashed rgba(212, 175, 55, 0.5);
-    margin: 10px 0 6px;
-  }
-
-  .selected-chip {
-    background: linear-gradient(135deg, #f5d687 0%, #d4af37 55%, #c59b27 100%);
-    color: #0b0b0b;
-    font-weight: 700;
-    padding: 8px 16px;
-    border-radius: 999px;
-    cursor: pointer;
-    user-select: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    transition: transform 0.15s ease;
-  }
-
-  .selected-chip:hover {
-    transform: scale(1.03);
-  }
-
-  .service-choices-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .choice-chip {
-    background: #1e1e1e;
-    color: #f5d687;
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    padding: 7px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    font-size: 0.92rem;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .choice-chip.is-picked {
-    background: rgba(212, 175, 55, 0.22);
-    border-color: #f5d687;
-  }
-
-  .remove-hint {
-    font-size: 0.85rem;
-    color: #c9b47c;
-    margin: 0 0 14px;
-  }
   </style>
 </head>
 <body>
+  <!-- 12 background copies of TG.png -->
+  <div class="tg-bg-twelve-grid" aria-hidden="true">
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+    <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
+  </div>
+
   <main class="booking-wrap">
     <div class="top-bar">
       <a href="index.html" class="back-link">&larr; Back to Home</a>
@@ -346,8 +378,6 @@
       <!-- 1. Choose a Service -->
       <div class="step-section">
         <p class="step-label">1 &middot; Choose a Service</p>
-
-        
 
         <div class="category-tabs" id="categoryTabs">
           <button type="button" class="cat-tab-btn active" data-group="hair">Hair Services</button>
@@ -389,339 +419,336 @@
       </div>
     </section>
   </main>
-<script>
-  (function () {
-    const WHATSAPP_NUMBER = "919500839097";
 
-    const SERVICE_CATALOG = {
-      hair: [
-        "Haircut",
-        "Signature Cut",
-        "Hair Mens",
-        "Men's Style",
-        "Hairstyling",
-        "Blow dry",
-        "Signature Blow Dry",
-        "Shampoo & conditioning",
-        "Hair extensions",
-        "Face Framing",
-        "Hair Texture",
-        "Afro Textured Hair",
-        "Beach Wave",
-        "Hair Up",
-        "Party Hair",
-        "Wedding Hair",
-        "Hair & Scalp",
-        "Hair Treatment",
-        "Hairspa Treatment",
-        "Hair Salons",
-        "Hairdressing Salons",
-        "Hair And Fashion"
-      ],
-      skin: [
-        "Facials",
-        "Skin care",
-        "Manicure",
-        "Pedicure",
-        "Waxing",
-        "Body waxing",
-        "Eyebrow threading",
-        "Eyebrow hair removal",
-        "Eyebrow beautification",
-        "Hair threading"
-      ],
-      makeup: [
-        "Make-up",
-        "Make-up services",
-        "Bridal services",
-        "Wedding Day",
-        "Wedding and event preparation",
-        "Special Occasion",
-        "Touch Up"
-      ],
-      chemical: [
-        "Hair Colour",
-        "Signature Colour",
-        "Full Head Colour",
-        "Cut And Colour",
-        "Colour Packages",
-        "Signature Balayage",
-        "Signature Highlights",
-        "Keratin Smoothing",
-        "Keratin treatments",
-        "Plex Treatment",
-        "Hair Straightener"
-      ]
-    };
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "919500839097";
 
-    const TIME_SLOTS = [
-      "10:30 AM", "11:30 AM", "12:30 PM",
-      "2:00 PM", "3:30 PM", "5:00 PM",
-      "6:30 PM", "7:30 PM"
-    ];
+      const SERVICE_CATALOG = {
+        hair: [
+          "Haircut",
+          "Signature Cut",
+          "Hair Mens",
+          "Men's Style",
+          "Hairstyling",
+          "Blow dry",
+          "Signature Blow Dry",
+          "Shampoo & conditioning",
+          "Hair extensions",
+          "Face Framing",
+          "Hair Texture",
+          "Afro Textured Hair",
+          "Beach Wave",
+          "Hair Up",
+          "Party Hair",
+          "Wedding Hair",
+          "Hair & Scalp",
+          "Hair Treatment",
+          "Hairspa Treatment",
+          "Hair Salons",
+          "Hairdressing Salons",
+          "Hair And Fashion"
+        ],
+        skin: [
+          "Facials",
+          "Skin care",
+          "Manicure",
+          "Pedicure",
+          "Waxing",
+          "Body waxing",
+          "Eyebrow threading",
+          "Eyebrow hair removal",
+          "Eyebrow beautification",
+          "Hair threading"
+        ],
+        makeup: [
+          "Make-up",
+          "Make-up services",
+          "Bridal services",
+          "Wedding Day",
+          "Wedding and event preparation",
+          "Special Occasion",
+          "Touch Up"
+        ],
+        chemical: [
+          "Hair Colour",
+          "Signature Colour",
+          "Full Head Colour",
+          "Cut And Colour",
+          "Colour Packages",
+          "Signature Balayage",
+          "Signature Highlights",
+          "Keratin Smoothing",
+          "Keratin treatments",
+          "Plex Treatment",
+          "Hair Straightener"
+        ]
+      };
 
-    let activeCategory = "hair";
-    const selectedServices = [];
-    let selectedDateLabel = "";
-    let selectedTime = "";
+      const TIME_SLOTS = [
+        "10:30 AM", "11:30 AM", "12:30 PM",
+        "2:00 PM", "3:30 PM", "5:00 PM",
+        "6:30 PM", "7:30 PM"
+      ];
 
-    const categoryTabs = document.querySelectorAll("#categoryTabs .cat-tab-btn");
-    const serviceContainer = document.getElementById("serviceOptions");
-    const dateContainer = document.getElementById("dateOptions");
-    const timeHelper = document.getElementById("timeHelper");
-    const timeContainer = document.getElementById("timeOptions");
-    const nameInput = document.getElementById("customerName");
-    const phoneInput = document.getElementById("customerPhone");
-    const notesInput = document.getElementById("customerNotes");
-    const errorEl = document.getElementById("formError");
-    const confirmBtn = document.getElementById("confirmWhatsappBtn");
+      let activeCategory = "hair";
+      const selectedServices = [];
+      let selectedDateLabel = "";
+      let selectedTime = "";
 
-    // Selected services tray & hidden input (created automatically if not already in HTML)
-    let trayEl = document.getElementById("selectedServicesTray");
-    let hintEl = document.getElementById("removeServiceHint");
-    let hiddenInput = document.getElementById("selectedServicesInput");
+      const categoryTabs = document.querySelectorAll("#categoryTabs .cat-tab-btn");
+      const serviceContainer = document.getElementById("serviceOptions");
+      const dateContainer = document.getElementById("dateOptions");
+      const timeHelper = document.getElementById("timeHelper");
+      const timeContainer = document.getElementById("timeOptions");
+      const nameInput = document.getElementById("customerName");
+      const phoneInput = document.getElementById("customerPhone");
+      const notesInput = document.getElementById("customerNotes");
+      const errorEl = document.getElementById("formError");
+      const confirmBtn = document.getElementById("confirmWhatsappBtn");
 
-    if (!trayEl && serviceContainer && serviceContainer.parentNode) {
-      trayEl = document.createElement("div");
-      trayEl.id = "selectedServicesTray";
-      trayEl.className = "selected-services-tray";
-      trayEl.style.marginBottom = "8px";
+      let trayEl = document.getElementById("selectedServicesTray");
+      let hintEl = document.getElementById("removeServiceHint");
+      let hiddenInput = document.getElementById("selectedServicesInput");
 
-      hintEl = document.createElement("p");
-      hintEl.id = "removeServiceHint";
-      hintEl.className = "remove-hint";
-      hintEl.innerHTML = "Click services below to add as many as you want. <strong>Double-click</strong> any selected service to remove it.";
+      if (!trayEl && serviceContainer && serviceContainer.parentNode) {
+        trayEl = document.createElement("div");
+        trayEl.id = "selectedServicesTray";
+        trayEl.className = "selected-services-tray";
+        trayEl.style.marginBottom = "8px";
 
-      hiddenInput = document.createElement("input");
-      hiddenInput.type = "hidden";
-      hiddenInput.id = "selectedServicesInput";
-      hiddenInput.name = "services";
+        hintEl = document.createElement("p");
+        hintEl.id = "removeServiceHint";
+        hintEl.className = "remove-hint";
+        hintEl.innerHTML = "Click services below to add as many as you want. <strong>Double-click</strong> any selected service to remove it.";
 
-      serviceContainer.parentNode.insertBefore(trayEl, serviceContainer);
-      serviceContainer.parentNode.insertBefore(hintEl, serviceContainer);
-      serviceContainer.parentNode.insertBefore(hiddenInput, serviceContainer);
-    }
+        hiddenInput = document.createElement("input");
+        hiddenInput.type = "hidden";
+        hiddenInput.id = "selectedServicesInput";
+        hiddenInput.name = "services";
 
-    function addService(serviceName) {
-      const clean = (serviceName || "").trim();
-      if (!clean) return;
-      if (!selectedServices.includes(clean)) {
-        selectedServices.push(clean);
-      }
-      if (errorEl) errorEl.textContent = "";
-      renderSelectedTray();
-      highlightActiveButtons();
-    }
-
-    function removeService(serviceName) {
-      const idx = selectedServices.indexOf(serviceName);
-      if (idx !== -1) {
-        selectedServices.splice(idx, 1);
-      }
-      renderSelectedTray();
-      highlightActiveButtons();
-    }
-
-    function highlightActiveButtons() {
-      if (!serviceContainer) return;
-      serviceContainer.querySelectorAll(".option-btn").forEach((b) => {
-        b.classList.toggle("selected", selectedServices.includes(b.dataset.service));
-      });
-    }
-
-    function renderSelectedTray() {
-      if (!trayEl) return;
-      trayEl.innerHTML = "";
-
-      if (selectedServices.length === 0) {
-        const emptyMsg = document.createElement("span");
-        emptyMsg.textContent = "No services selected yet — tap any service below to add.";
-        emptyMsg.style.color = "#999";
-        emptyMsg.style.fontSize = "0.9rem";
-        trayEl.appendChild(emptyMsg);
-      } else {
-        selectedServices.forEach((serviceName) => {
-          const chip = document.createElement("span");
-          chip.className = "selected-chip";
-          chip.textContent = serviceName;
-          chip.title = "Double-click to remove";
-
-          // Double-click removes the service
-          chip.addEventListener("dblclick", function () {
-            removeService(serviceName);
-          });
-
-          trayEl.appendChild(chip);
-        });
+        serviceContainer.parentNode.insertBefore(trayEl, serviceContainer);
+        serviceContainer.parentNode.insertBefore(hintEl, serviceContainer);
+        serviceContainer.parentNode.insertBefore(hiddenInput, serviceContainer);
       }
 
-      if (hiddenInput) {
-        hiddenInput.value = selectedServices.join(", ");
-      }
-    }
-
-    function renderServices(groupKey) {
-      if (!serviceContainer) return;
-      serviceContainer.innerHTML = "";
-      const items = SERVICE_CATALOG[groupKey] || [];
-
-      items.forEach((serviceName) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = serviceName;
-        btn.dataset.service = serviceName;
-
-        if (selectedServices.includes(serviceName)) {
-          btn.classList.add("selected");
+      function addService(serviceName) {
+        const clean = (serviceName || "").trim();
+        if (!clean) return;
+        if (!selectedServices.includes(clean)) {
+          selectedServices.push(clean);
         }
-
-        // Click adds the service to the selected list
-        btn.addEventListener("click", () => {
-          addService(serviceName);
-        });
-
-        serviceContainer.appendChild(btn);
-      });
-    }
-
-    categoryTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        categoryTabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        activeCategory = tab.dataset.group;
-        renderServices(activeCategory);
-      });
-    });
-
-    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-    function buildWeekDates() {
-      if (!dateContainer) return;
-      const now = new Date();
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(now);
-        d.setDate(now.getDate() + i);
-
-        let label;
-        if (i === 0) {
-          label = "Today";
-        } else if (i === 1) {
-          label = "Tomorrow";
-        } else {
-          label = `${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]}`;
-        }
-
-        const fullDateText = `${label} (${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()})`;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = label;
-        btn.dataset.fullDate = fullDateText;
-
-        btn.addEventListener("click", () => {
-          dateContainer.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          selectedDateLabel = btn.dataset.fullDate;
-          if (errorEl) errorEl.textContent = "";
-          renderTimeSlots();
-        });
-
-        dateContainer.appendChild(btn);
+        if (errorEl) errorEl.textContent = "";
+        renderSelectedTray();
+        highlightActiveButtons();
       }
-    }
 
-    function renderTimeSlots() {
-      selectedTime = "";
-      if (timeHelper) timeHelper.style.display = "none";
-      if (!timeContainer) return;
-      timeContainer.style.display = "flex";
-      timeContainer.innerHTML = "";
+      function removeService(serviceName) {
+        const idx = selectedServices.indexOf(serviceName);
+        if (idx !== -1) {
+          selectedServices.splice(idx, 1);
+        }
+        renderSelectedTray();
+        highlightActiveButtons();
+      }
 
-      TIME_SLOTS.forEach((slot) => {
-        const slotBtn = document.createElement("button");
-        slotBtn.type = "button";
-        slotBtn.className = "option-btn";
-        slotBtn.textContent = slot;
-
-        slotBtn.addEventListener("click", () => {
-          timeContainer.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
-          slotBtn.classList.add("selected");
-          selectedTime = slot;
-          if (errorEl) errorEl.textContent = "";
+      function highlightActiveButtons() {
+        if (!serviceContainer) return;
+        serviceContainer.querySelectorAll(".option-btn").forEach((b) => {
+          b.classList.toggle("selected", selectedServices.includes(b.dataset.service));
         });
+      }
 
-        timeContainer.appendChild(slotBtn);
-      });
-    }
-
-    if (confirmBtn) {
-      confirmBtn.addEventListener("click", () => {
-        const name = nameInput ? nameInput.value.trim() : "";
-        const phone = phoneInput ? phoneInput.value.trim() : "";
-        const notes = notesInput ? notesInput.value.trim() : "";
+      function renderSelectedTray() {
+        if (!trayEl) return;
+        trayEl.innerHTML = "";
 
         if (selectedServices.length === 0) {
-          if (errorEl) errorEl.textContent = "Please select at least one service first.";
-          return;
-        }
-        if (!selectedDateLabel) {
-          if (errorEl) errorEl.textContent = "Please choose a date.";
-          return;
-        }
-        if (!selectedTime) {
-          if (errorEl) errorEl.textContent = "Please choose a time slot.";
-          return;
-        }
-        if (!name || !phone) {
-          if (errorEl) errorEl.textContent = "Please enter your full name and mobile number.";
-          return;
-        }
+          const emptyMsg = document.createElement("span");
+          emptyMsg.textContent = "No services selected yet — tap any service below to add.";
+          emptyMsg.style.color = "#999";
+          emptyMsg.style.fontSize = "0.9rem";
+          trayEl.appendChild(emptyMsg);
+        } else {
+          selectedServices.forEach((serviceName) => {
+            const chip = document.createElement("span");
+            chip.className = "selected-chip";
+            chip.textContent = serviceName;
+            chip.title = "Double-click to remove";
 
-        const servicesSummary = selectedServices.join(", ");
-        const lines = [
-          "Hello TONI&GUY R.S. Puram, I would like to book an appointment:",
-          `Services: ${servicesSummary}`,
-          `Date: ${selectedDateLabel}`,
-          `Time: ${selectedTime}`,
-          `Name: ${name}`,
-          `Mobile: ${phone}`
-        ];
-        if (notes) {
-          lines.push(`Notes: ${notes}`);
-        }
+            chip.addEventListener("dblclick", function () {
+              removeService(serviceName);
+            });
 
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-      });
-    }
-
-    // Pre-select service passed from index.html (?service=...) and open its matching tab
-    const params = new URLSearchParams(window.location.search);
-    const initialService = params.get("service");
-    if (initialService) {
-      const normalized = initialService.trim().toLowerCase();
-      for (const [groupKey, list] of Object.entries(SERVICE_CATALOG)) {
-        const matched = list.find((item) => item.toLowerCase() === normalized);
-        if (matched) {
-          activeCategory = groupKey;
-          categoryTabs.forEach((t) => {
-            t.classList.toggle("active", t.dataset.group === groupKey);
+            trayEl.appendChild(chip);
           });
-          selectedServices.push(matched);
-          break;
+        }
+
+        if (hiddenInput) {
+          hiddenInput.value = selectedServices.join(", ");
         }
       }
-      if (selectedServices.length === 0) {
-        selectedServices.push(initialService.trim());
-      }
-    }
 
-    renderServices(activeCategory);
-    renderSelectedTray();
-    buildWeekDates();
-  })();
-</script>
+      function renderServices(groupKey) {
+        if (!serviceContainer) return;
+        serviceContainer.innerHTML = "";
+        const items = SERVICE_CATALOG[groupKey] || [];
+
+        items.forEach((serviceName) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = serviceName;
+          btn.dataset.service = serviceName;
+
+          if (selectedServices.includes(serviceName)) {
+            btn.classList.add("selected");
+          }
+
+          btn.addEventListener("click", () => {
+            addService(serviceName);
+          });
+
+          serviceContainer.appendChild(btn);
+        });
+      }
+
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          categoryTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeCategory = tab.dataset.group;
+          renderServices(activeCategory);
+        });
+      });
+
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      function buildWeekDates() {
+        if (!dateContainer) return;
+        const now = new Date();
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(now);
+          d.setDate(now.getDate() + i);
+
+          let label;
+          if (i === 0) {
+            label = "Today";
+          } else if (i === 1) {
+            label = "Tomorrow";
+          } else {
+            label = `${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]}`;
+          }
+
+          const fullDateText = `${label} (${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()})`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = label;
+          btn.dataset.fullDate = fullDateText;
+
+          btn.addEventListener("click", () => {
+            dateContainer.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            selectedDateLabel = btn.dataset.fullDate;
+            if (errorEl) errorEl.textContent = "";
+            renderTimeSlots();
+          });
+
+          dateContainer.appendChild(btn);
+        }
+      }
+
+      function renderTimeSlots() {
+        selectedTime = "";
+        if (timeHelper) timeHelper.style.display = "none";
+        if (!timeContainer) return;
+        timeContainer.style.display = "flex";
+        timeContainer.innerHTML = "";
+
+        TIME_SLOTS.forEach((slot) => {
+          const slotBtn = document.createElement("button");
+          slotBtn.type = "button";
+          slotBtn.className = "option-btn";
+          slotBtn.textContent = slot;
+
+          slotBtn.addEventListener("click", () => {
+            timeContainer.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+            slotBtn.classList.add("selected");
+            selectedTime = slot;
+            if (errorEl) errorEl.textContent = "";
+          });
+
+          timeContainer.appendChild(slotBtn);
+        });
+      }
+
+      if (confirmBtn) {
+        confirmBtn.addEventListener("click", () => {
+          const name = nameInput ? nameInput.value.trim() : "";
+          const phone = phoneInput ? phoneInput.value.trim() : "";
+          const notes = notesInput ? notesInput.value.trim() : "";
+
+          if (selectedServices.length === 0) {
+            if (errorEl) errorEl.textContent = "Please select at least one service first.";
+            return;
+          }
+          if (!selectedDateLabel) {
+            if (errorEl) errorEl.textContent = "Please choose a date.";
+            return;
+          }
+          if (!selectedTime) {
+            if (errorEl) errorEl.textContent = "Please choose a time slot.";
+            return;
+          }
+          if (!name || !phone) {
+            if (errorEl) errorEl.textContent = "Please enter your full name and mobile number.";
+            return;
+          }
+
+          const servicesSummary = selectedServices.join(", ");
+          const lines = [
+            "Hello TONI&GUY R.S. Puram, I would like to book an appointment:",
+            `Services: ${servicesSummary}`,
+            `Date: ${selectedDateLabel}`,
+            `Time: ${selectedTime}`,
+            `Name: ${name}`,
+            `Mobile: ${phone}`
+          ];
+          if (notes) {
+            lines.push(`Notes: ${notes}`);
+          }
+
+          const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initialService = params.get("service");
+      if (initialService) {
+        const normalized = initialService.trim().toLowerCase();
+        for (const [groupKey, list] of Object.entries(SERVICE_CATALOG)) {
+          const matched = list.find((item) => item.toLowerCase() === normalized);
+          if (matched) {
+            activeCategory = groupKey;
+            categoryTabs.forEach((t) => {
+              t.classList.toggle("active", t.dataset.group === groupKey);
+            });
+            selectedServices.push(matched);
+            break;
+          }
+        }
+        if (selectedServices.length === 0) {
+          selectedServices.push(initialService.trim());
+        }
+      }
+
+      renderServices(activeCategory);
+      renderSelectedTray();
+      buildWeekDates();
+    })();
+  </script>
 </body>
 </html>
