@@ -950,10 +950,14 @@ header .logo img,
         </div>
 
         <div class="train-engine">
-          <span class="train-headlight"></span>
-          <span class="train-engine-badge">T&amp;G</span>
+         <!-- Small steamer stack sitting on top of the engine -->
+         <span class="tg-engine-steamer" aria-hidden="true">
+           <span class="tg-steamer-cap"></span>
+           <span class="tg-steamer-pipe"></span>
+         </span>
+         <span class="train-headlight"></span>
+         <span class="train-engine-badge">T&amp;G</span>
         </div>
-
         <div class="train-car">RS PURAM TONI &amp; GUY</div>
 
         <div class="train-car">13 YEARS OF EXCELLENCE</div>
@@ -1167,6 +1171,75 @@ header .logo img,
       font-size: 0.54rem;
     }
   }
+
+  .tg-train-with-smoke .train-engine {
+  position: relative;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+/* Compact steamer stack on top of the train engine */
+.tg-train-with-smoke .tg-engine-steamer {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.tg-train-with-smoke .tg-steamer-cap {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(135deg, #e5c682, #c59e50);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.tg-train-with-smoke .tg-steamer-pipe {
+  width: 9px;
+  height: 11px;
+  border-radius: 1px 1px 2px 2px;
+  background: linear-gradient(180deg, #d6b36a 0%, #8e6d2c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: none;
+}
+
+/* Align smoke origin right at the top of the steamer stack */
+.tg-train-with-smoke .tg-smoke-puff {
+  position: absolute;
+  top: 6px;
+  left: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0px, 8px, 0) scale(0.55);
+  animation: tgSmokeForwardOverCoaches 5.6s linear infinite;
+}
+
+@media (max-width: 520px) {
+  .tg-train-with-smoke .tg-engine-steamer {
+    top: -12px;
+  }
+
+  .tg-train-with-smoke .tg-steamer-cap {
+    width: 12px;
+    height: 3px;
+  }
+
+  .tg-train-with-smoke .tg-steamer-pipe {
+    width: 8px;
+    height: 9px;
+  }
+
+  .tg-train-with-smoke .tg-smoke-puff {
+    left: 38px;
+  }
+}
 </style>
   
  <!-- Add this inside your <head> if not already present -->
