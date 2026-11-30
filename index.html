@@ -965,7 +965,6 @@ header .logo img,
     </div>
   </div>
 </section>
-
 <!-- Add this inside your <head> if not already present -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -987,9 +986,9 @@ header .logo img,
       &times;
     </button>
 
-    <!-- 1. TONI&GUY logo at top of spinner -->
+    <!-- 1. tg.png at top of spinner -->
     <div class="tg-spinner-logo">
-      <img src="images/toni-guy-logo.png" alt="TONI&GUY R.S. Puram" />
+      <img src="images/tg.png" alt="TONI&GUY R.S. Puram" />
     </div>
 
     <!-- 2. Script headline -->
@@ -1013,9 +1012,12 @@ header .logo img,
     <!-- Blank line -->
     <div class="tg-spacer" aria-hidden="true"></div>
 
-    <!-- 5. Single-spin rule -->
+    <!-- 5. Single-spin rule + WhatsApp info for visitor -->
     <p class="tg-spin-note">
       *you can only spin once
+    </p>
+    <p class="tg-wa-visitor-note">
+      When you spin, your phone number and won offer will be sent to TONI&amp;GUY on WhatsApp (95008 39097) so it can be applied once on your booking.
     </p>
 
     <!-- 6. Phone number input + TRY LUCK button -->
@@ -1052,6 +1054,15 @@ header .logo img,
         aria-label="12-slice black and white bonus wheel"
       ></canvas>
     </div>
+
+    <!-- 8. Post-win Pacifico banner -->
+    <div
+      id="tgWonOfferBanner"
+      class="tg-won-banner"
+      style="display: none;"
+      role="status"
+      aria-live="polite"
+    ></div>
   </div>
 </section>
 
@@ -1114,7 +1125,7 @@ header .logo img,
   }
 
   .tg-spinner-logo img {
-    max-height: 64px;
+    max-height: 70px;
     width: auto;
     object-fit: contain;
     display: block;
@@ -1156,9 +1167,17 @@ header .logo img,
   }
 
   .tg-spin-note {
-    margin: 0 0 14px;
+    margin: 0 0 6px;
     font-size: 0.88rem;
     color: #cccccc;
+  }
+
+  .tg-wa-visitor-note {
+    margin: 0 auto 14px;
+    max-width: 420px;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #b8b8b8;
   }
 
   .tg-spinner-controls {
@@ -1262,6 +1281,18 @@ header .logo img,
     transition: transform 4.2s cubic-bezier(0.17, 0.89, 0.22, 1);
   }
 
+  .tg-won-banner {
+    margin-top: 14px;
+    padding: 18px 16px;
+    border: 1.5px solid #ffffff;
+    border-radius: 10px;
+    background: #000000;
+    color: #ffffff;
+    font-family: "Pacifico", cursive;
+    font-size: 1.35rem;
+    line-height: 1.45;
+  }
+
   @media (max-width: 480px) {
     .tg-wheel-stage {
       width: 280px;
@@ -1271,10 +1302,14 @@ header .logo img,
     .tg-bonus-headline {
       font-size: 1.55rem;
     }
+
+    .tg-won-banner {
+      font-size: 1.15rem;
+    }
   }
 </style>
 
- <script>
+<script>
   (function () {
     const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
     const SPIN_STATE_KEY = "tg_rs_puram_bonus_spin_state_v1";
@@ -1298,6 +1333,7 @@ header .logo img,
     const section = document.getElementById("tgBonusSpinnerSection");
     const closeBtn = document.getElementById("tgCloseSpinnerBtn");
     const wheelStage = document.getElementById("tgWheelStage");
+    const wonBanner = document.getElementById("tgWonOfferBanner");
     const canvas = document.getElementById("tgBwWheel");
     const form = document.getElementById("tgSpinForm");
     const phoneInput = document.getElementById("tgPhoneInput");
@@ -1322,7 +1358,6 @@ header .logo img,
         return true;
       }
 
-      // 24 hours have passed: clear expired cooldown so it reappears
       localStorage.removeItem(SPIN_STATE_KEY);
       return false;
     }
@@ -1338,7 +1373,6 @@ header .logo img,
       localStorage.setItem(SPIN_STATE_KEY, JSON.stringify(state));
     }
 
-    // Hide if still within 24 hours; reappear automatically once 24 hours have passed
     if (isWithin24HourCooldown()) {
       section.classList.add("is-spun-out");
       return;
@@ -1355,6 +1389,11 @@ header .logo img,
     function normalizePhone(val) {
       const digits = (val || "").replace(/\D/g, "");
       return digits.length > 10 ? digits.slice(-10) : digits;
+    }
+
+    function formatPctLabel(offerText) {
+      const match = (offerText || "").match(/\d+\s*%/);
+      return match ? match[0].replace(/\s+/g, "") : offerText;
     }
 
     function saveWonOfferForPhone(rawPhone, offerText) {
@@ -1498,22 +1537,26 @@ header .logo img,
           offer: wonOffer,
           usedOnce: false
         };
+        const pct = formatPctLabel(saved.offer);
 
         record24HourCooldown(phone, saved.offer);
-        statusMsg.textContent = `You got ${saved.offer} for ${phone}! Opening WhatsApp...`;
+
+        if (wonBanner) {
+          wonBanner.textContent = `congratulations you won ${pct} off offer`;
+          wonBanner.style.display = "block";
+        }
+
+        statusMsg.textContent = `Sending ${phone} & ${saved.offer} to TONI&GUY on WhatsApp...`;
         openWhatsAppForSpin(phone, saved.offer);
 
         wheelStage.classList.add("is-hiding");
-
         setTimeout(() => {
           wheelStage.classList.add("is-hidden");
-          section.classList.add("is-spun-out");
         }, 480);
       }, 4300);
     });
   })();
-</script> 
-  
+</script>
   
   <section class="hero-slider" id="top" aria-label="Salon Showcase">
     <div class="slides-track">
