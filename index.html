@@ -333,7 +333,65 @@
         height: 36px;
         max-width: 175px;
       }
-    } 
+    }
+
+    /* Compact height now that the center rotating box is removed */
+.neat-rotator-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 18px 0 22px;
+  min-height: auto;
+}
+
+/* Keep the train stage in normal flow so it takes full clean height */
+.neat-rotator-section .strip-train-stage {
+  position: relative;
+  transform: none;
+  top: auto;
+}
+
+/* Align text cars and photo coaches cleanly on the rail */
+.train-set {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Photo Coach Styling */
+.train-photo-coach {
+  width: 170px;
+  height: 112px;
+  padding: 5px;
+  background: #121212;
+  border: 2px solid #d4af37;
+  border-radius: 10px 10px 6px 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.train-photo-coach img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Pause train gently on hover so visitors can view the photo coaches */
+.strip-train-stage:hover .strip-train-loop {
+  animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+  .train-photo-coach {
+    width: 135px;
+    height: 90px;
+  }
+}
   </style>
 </head>
 <body>
@@ -401,6 +459,74 @@
     <a href="booking.html" class="topbar-book-btn">Book Now</a>
   </div>
 </header>
+
+ <section class="neat-rotator-section" aria-label="Salon Highlights Train">
+  <div class="strip-train-stage">
+    <div class="strip-rail-line"></div>
+    <div class="strip-train-loop">
+      <!-- First Train Set -->
+      <div class="train-set">
+        <div class="train-engine">
+          <span class="train-headlight"></span>
+          <span class="train-engine-badge">T&amp;G</span>
+        </div>
+
+        <div class="train-car">RS PURAM TONI &amp; GUY</div>
+
+        <!-- Photo Coach 1 -->
+        <div class="train-car train-photo-coach">
+          <img src="images/13.png" alt="13 Years of TONI&amp;GUY R.S. Puram" />
+        </div>
+
+        <div class="train-car train-car-accent">SINCE 2013</div>
+
+        <!-- Photo Coach 2 -->
+        <div class="train-car train-photo-coach">
+          <img src="images/1st.png" alt="South India's First TONI&amp;GUY Franchise Salon" />
+        </div>
+
+        <div class="train-car train-car-reviews">1K+ REVIEWS</div>
+
+        <!-- Photo Coach 3 -->
+        <div class="train-car train-photo-coach">
+          <img src="images/happy.png" alt="Happy Clients at TONI&amp;GUY R.S. Puram" />
+        </div>
+
+        <!-- Ending TONI & GUY Coach -->
+        <div class="train-car train-car-accent">TONI &amp; GUY</div>
+      </div>
+
+      <!-- Duplicate Train Set for Seamless Infinite Loop -->
+      <div class="train-set" aria-hidden="true">
+        <div class="train-engine">
+          <span class="train-headlight"></span>
+          <span class="train-engine-badge">T&amp;G</span>
+        </div>
+
+        <div class="train-car">RS PURAM TONI &amp; GUY</div>
+
+        <div class="train-car train-photo-coach">
+          <img src="images/13.png" alt="" />
+        </div>
+
+        <div class="train-car train-car-accent">SINCE 2013</div>
+
+        <div class="train-car train-photo-coach">
+          <img src="images/1st.png" alt="" />
+        </div>
+
+        <div class="train-car train-car-reviews">1K+ REVIEWS</div>
+
+        <div class="train-car train-photo-coach">
+          <img src="images/happy.png" alt="" />
+        </div>
+
+        <!-- Ending TONI & GUY Coach -->
+        <div class="train-car train-car-accent">TONI &amp; GUY</div>
+      </div>
+    </div>
+  </div>
+</section> 
   
   <section class="hero-slider" id="top" aria-label="Salon Showcase">
     <div class="slides-track">
@@ -432,58 +558,6 @@
     </div>
   </section>
 
-  <section class="neat-rotator-section" aria-label="Salon Highlights Rotator">
-    <!-- Train passing behind the rotating picture card -->
-    <div class="strip-train-stage" aria-hidden="true">
-      <div class="strip-rail-line"></div>
-      <div class="strip-train-loop">
-        <div class="train-set">
-          <div class="train-engine">
-            <span class="train-headlight"></span>
-            <span class="train-engine-badge">T&amp;G</span>
-          </div>
-          <div class="train-car">RS PURAM TONI &amp; GUY</div>
-          <div class="train-car train-car-accent">SINCE 2013</div>
-          <div class="train-car">RS PURAM TONI &amp; GUY</div>
-          <div class="train-car train-car-reviews">1K+ REVIEWS</div>
-          <div class="train-car">RS PURAM TONI &amp; GUY</div>
-        </div>
-
-        <div class="train-set">
-          <div class="train-engine">
-            <span class="train-headlight"></span>
-            <span class="train-engine-badge">T&amp;G</span>
-          </div>
-          <div class="train-car">RS PURAM TONI &amp; GUY</div>
-          <div class="train-car train-car-accent">SINCE 2013</div>
-          <div class="train-car">RS PURAM TONI &amp; GUY</div>
-          <div class="train-car train-car-reviews">1K+ REVIEWS</div>
-          <div class="train-car">RS PURAM TONI &amp; GUY</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Centered rotating photo card sitting in front of the train -->
-    <div class="neat-rotator-frame" id="neatRotatorFrame">
-      <div class="neat-rotator-track">
-        <div class="neat-slide is-active">
-          <img src="images/13.png" alt="13 Years of TONI&amp;GUY R.S. Puram" />
-        </div>
-        <div class="neat-slide">
-          <img src="images/1st.png" alt="South India's First TONI&amp;GUY Franchise Salon" />
-        </div>
-        <div class="neat-slide">
-          <img src="images/happy.png" alt="Happy Clients at TONI&amp;GUY R.S. Puram" />
-        </div>
-      </div>
-
-      <div class="neat-rotator-dots" aria-label="Slide indicators">
-        <button type="button" class="neat-dot is-active" data-slide="0" aria-label="Show slide 1"></button>
-        <button type="button" class="neat-dot" data-slide="1" aria-label="Show slide 2"></button>
-        <button type="button" class="neat-dot" data-slide="2" aria-label="Show slide 3"></button>
-      </div>
-    </div>
-  </section>
 
   <section id="about" class="section">
     <div class="container">
