@@ -965,6 +965,460 @@ header .logo img,
     </div>
   </div>
 </section>
+
+  <!-- Add this inside your <head> if not already present -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Pacifico&display=swap"
+  rel="stylesheet"
+/>
+
+<section class="tg-spinner-section" id="tgBonusSpinnerSection" aria-label="Special Bonus Spin Wheel">
+  <div class="tg-spinner-card" id="tgBonusCard">
+    <!-- Exit without spinning button -->
+    <button
+      type="button"
+      id="tgCloseSpinnerBtn"
+      class="tg-close-btn"
+      aria-label="Close bonus spinner without spinning"
+      title="Close without spinning"
+    >
+      &times;
+    </button>
+
+    <!-- 1. TONI&GUY logo at top of spinner -->
+    <div class="tg-spinner-logo">
+      <img src="images/toni-guy-logo.png" alt="TONI&GUY R.S. Puram" />
+    </div>
+
+    <!-- 2. Script headline -->
+    <p class="tg-font-priscillia tg-bonus-headline">
+      you unlocked a speicel bounes
+    </p>
+
+    <!-- 3. Uppercase tracked sub-line -->
+    <p class="tg-font-northern-lights tg-urgency-line">
+      only 10 left hurry up
+    </p>
+
+    <!-- Blank line -->
+    <div class="tg-spacer" aria-hidden="true"></div>
+
+    <!-- 4. Offer line -->
+    <p class="tg-offer-prompt">
+      you have chance to win up to 5000 ruppes off .Ary yoiu ready ?
+    </p>
+
+    <!-- Blank line -->
+    <div class="tg-spacer" aria-hidden="true"></div>
+
+    <!-- 5. Single-spin rule -->
+    <p class="tg-spin-note">
+      *you canonly spin once
+    </p>
+
+    <!-- 6. Phone number input + TRY LUCK button -->
+    <form class="tg-spinner-controls" id="tgSpinForm" novalidate>
+      <input
+        type="tel"
+        id="tgPhoneInput"
+        class="tg-phone-input"
+        placeholder="enter phone number"
+        aria-label="Enter phone number"
+        inputmode="numeric"
+        maxlength="15"
+        autocomplete="tel"
+      />
+      <button
+        type="submit"
+        id="tgTryLuckBtn"
+        class="tg-try-luck-btn"
+        disabled
+      >
+        TRY LUCK
+      </button>
+      <p class="tg-status-msg" id="tgStatusMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <!-- 7. Black-and-white 12-slice wheel + pointer -->
+    <div class="tg-wheel-stage" id="tgWheelStage">
+      <div class="tg-wheel-pointer" aria-hidden="true">▼</div>
+      <canvas
+        id="tgBwWheel"
+        class="tg-bw-wheel"
+        width="380"
+        height="380"
+        aria-label="12-slice black and white bonus wheel"
+      ></canvas>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tg-spinner-section {
+    background: #0d0d0d;
+    color: #ffffff;
+    padding: 36px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .tg-spinner-section.is-spun-out {
+    display: none;
+  }
+
+  .tg-spinner-card {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    background: #111111;
+    border: 1.5px solid #ffffff;
+    border-radius: 14px;
+    padding: 34px 22px 32px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .tg-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+    background: #000000;
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .tg-close-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: scale(1.05);
+  }
+
+  .tg-spinner-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .tg-spinner-logo img {
+    max-height: 64px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .tg-font-priscillia {
+    font-family: "Pacifico", cursive;
+  }
+
+  .tg-font-northern-lights {
+    font-family: "Montserrat", sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .tg-bonus-headline {
+    margin: 6px 0 6px;
+    font-size: 1.85rem;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  .tg-urgency-line {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #e5e5e5;
+  }
+
+  .tg-spacer {
+    height: 16px;
+  }
+
+  .tg-offer-prompt {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.45;
+    color: #ffffff;
+  }
+
+  .tg-spin-note {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: #cccccc;
+  }
+
+  .tg-spinner-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .tg-phone-input {
+    width: 100%;
+    max-width: 300px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #ffffff;
+    background: #000000;
+    color: #ffffff;
+    font-size: 0.98rem;
+    text-align: center;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .tg-phone-input::placeholder {
+    color: #9e9e9e;
+  }
+
+  .tg-try-luck-btn {
+    padding: 11px 28px;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    background: #ffffff;
+    color: #000000;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .tg-try-luck-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: #222222;
+    color: #999999;
+    border-color: #666666;
+  }
+
+  .tg-try-luck-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+
+  .tg-status-msg {
+    min-height: 20px;
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: #ffffff;
+  }
+
+  .tg-wheel-stage {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+
+  .tg-wheel-stage.is-hiding {
+    opacity: 0;
+    transform: scale(0.88);
+    pointer-events: none;
+  }
+
+  .tg-wheel-stage.is-hidden {
+    display: none;
+  }
+
+  .tg-wheel-pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-size: 28px;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 0 8px #000000;
+  }
+
+  .tg-bw-wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-sizing: border-box;
+    display: block;
+    transition: transform 4.2s cubic-bezier(0.17, 0.89, 0.22, 1);
+  }
+
+  @media (max-width: 480px) {
+    .tg-wheel-stage {
+      width: 280px;
+      height: 280px;
+    }
+
+    .tg-bonus-headline {
+      font-size: 1.55rem;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const STORAGE_KEY = "tg_rs_puram_bonus_spun_v1";
+    const SLICES = [
+      "5% OFF",
+      "10% OFF",
+      "15% OFF",
+      "20% OFF",
+      "25% OFF",
+      "30% OFF",
+      "5% OFF",
+      "10% OFF",
+      "15% OFF",
+      "20% OFF",
+      "25% OFF",
+      "30% OFF"
+    ];
+
+    const section = document.getElementById("tgBonusSpinnerSection");
+    const closeBtn = document.getElementById("tgCloseSpinnerBtn");
+    const wheelStage = document.getElementById("tgWheelStage");
+    const canvas = document.getElementById("tgBwWheel");
+    const form = document.getElementById("tgSpinForm");
+    const phoneInput = document.getElementById("tgPhoneInput");
+    const tryLuckBtn = document.getElementById("tgTryLuckBtn");
+    const statusMsg = document.getElementById("tgStatusMsg");
+
+    if (!section || !canvas || !form || !phoneInput || !tryLuckBtn) return;
+
+    if (localStorage.getItem(STORAGE_KEY) === "true") {
+      section.classList.add("is-spun-out");
+      return;
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        section.classList.add("is-spun-out");
+      });
+    }
+
+    const ctx = canvas.getContext("2d");
+    const size = canvas.width;
+    const radius = size / 2;
+    const sliceAngle = (Math.PI * 2) / SLICES.length;
+    let isSpinning = false;
+    let hasSpun = false;
+
+    function drawBlackAndWhiteWheel() {
+      ctx.clearRect(0, 0, size, size);
+
+      SLICES.forEach((label, index) => {
+        const startAngle = index * sliceAngle;
+        const endAngle = startAngle + sliceAngle;
+        const isEven = index % 2 === 0;
+
+        ctx.beginPath();
+        ctx.moveTo(radius, radius);
+        ctx.arc(radius, radius, radius - 2, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = isEven ? "#000000" : "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = isEven ? "#ffffff" : "#000000";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(radius, radius);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = isEven ? "#ffffff" : "#000000";
+        ctx.font = '600 13px "Montserrat", sans-serif';
+        ctx.fillText(label, radius - 16, 0);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(radius, radius, 22, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#000000";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(radius, radius, 7, 0, Math.PI * 2);
+      ctx.fillStyle = "#000000";
+      ctx.fill();
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawBlackAndWhiteWheel);
+    }
+    drawBlackAndWhiteWheel();
+
+    function getCleanDigits(val) {
+      return val.replace(/\D/g, "");
+    }
+
+    phoneInput.addEventListener("input", () => {
+      if (isSpinning || hasSpun) return;
+      const digits = getCleanDigits(phoneInput.value);
+      tryLuckBtn.disabled = digits.length < 10;
+      statusMsg.textContent = "";
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (isSpinning || hasSpun) return;
+
+      const digits = getCleanDigits(phoneInput.value);
+      if (digits.length < 10) {
+        tryLuckBtn.disabled = true;
+        statusMsg.textContent = "Please enter a valid phone number.";
+        return;
+      }
+
+      isSpinning = true;
+      hasSpun = true;
+      tryLuckBtn.disabled = true;
+      phoneInput.disabled = true;
+
+      const winningIndex = Math.floor(Math.random() * SLICES.length);
+      const sliceDeg = 360 / SLICES.length;
+      const centerOfWinningSliceDeg = winningIndex * sliceDeg + sliceDeg / 2;
+      const targetAngle = (270 - centerOfWinningSliceDeg + 360) % 360;
+      const fullSpins = 6 * 360;
+      const totalRotation = fullSpins + targetAngle;
+
+      canvas.style.transform = `rotate(${totalRotation}deg)`;
+      statusMsg.textContent = "Spinning...";
+
+      setTimeout(() => {
+        localStorage.setItem(STORAGE_KEY, "true");
+        statusMsg.textContent = `You got ${SLICES[winningIndex]}!`;
+        wheelStage.classList.add("is-hiding");
+
+        setTimeout(() => {
+          wheelStage.classList.add("is-hidden");
+          section.classList.add("is-spun-out");
+        }, 480);
+      }, 4300);
+    });
+  })();
+</script>
   
   <section class="hero-slider" id="top" aria-label="Salon Showcase">
     <div class="slides-track">
