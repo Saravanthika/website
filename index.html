@@ -710,6 +710,71 @@ nav button[class*="book"] {
     padding-right: 16px;
   }
 } 
+    /* Put BOOK NOW on the left and the logo on the right */
+header,
+.navbar,
+nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between !important;
+  width: 100%;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  box-sizing: border-box;
+}
+
+/* If there's a single inner wrapper div inside the navbar */
+header > div,
+.navbar > div,
+nav > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between !important;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+/* BOOK NOW on the left */
+header a[href*="book"],
+header button[class*="book"],
+header .book-now-btn,
+.navbar a[href*="book"],
+.navbar button[class*="book"],
+.navbar .book-now-btn,
+nav a[href*="book"],
+nav button[class*="book"],
+nav .book-now-btn {
+  order: 1;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  flex-shrink: 0;
+}
+
+/* Logo on the right */
+header a:has(img),
+.navbar a:has(img),
+nav a:has(img),
+header img,
+.navbar img,
+nav img {
+  order: 2;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  header,
+  .navbar,
+  nav {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
     
   </style>
 </head>
