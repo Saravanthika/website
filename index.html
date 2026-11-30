@@ -656,6 +656,60 @@ nav a {
     font-size: 0.85rem;
   }
 }
+   /* Lock navbar items to the top-left */
+header,
+.navbar,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Keep the logo fixed at the left without shrinking or moving */
+header .navbar-brand,
+header .logo,
+header a:has(img),
+.navbar .navbar-brand,
+.navbar .logo,
+.navbar a:has(img),
+nav .navbar-brand,
+nav .logo,
+nav a:has(img) {
+  order: 1;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Keep BOOK NOW right beside/near the logo on the left */
+header .book-now-btn,
+header a[href*="book"],
+header button[class*="book"],
+.navbar .book-now-btn,
+.navbar a[href*="book"],
+.navbar button[class*="book"],
+nav .book-now-btn,
+nav a[href*="book"],
+nav button[class*="book"] {
+  order: 2;
+  margin-left: 0 !important;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  header,
+  .navbar,
+  nav {
+    gap: 14px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+} 
     
   </style>
 </head>
