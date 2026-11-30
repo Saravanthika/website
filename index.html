@@ -966,7 +966,7 @@ header .logo img,
   </div>
 </section>
   
-<!-- Add this inside your <head> if not already present -->
+ <!-- Add this inside your <head> if not already present -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -1007,7 +1007,7 @@ header .logo img,
 
     <!-- 4. Offer line -->
     <p class="tg-offer-prompt">
-      you have a chance to win up to 5000 INR OFF! Are you ready?
+      you have a chance to win up to 5000 rupees off. Are you ready?
     </p>
 
     <!-- Blank line -->
@@ -1055,7 +1055,7 @@ header .logo img,
   </div>
 </section>
 
-<!-- 8. Pacifico Win Popup (appears after wheel vanishes) -->
+<!-- 8. Pacifico Win Popup (appears after wheel vanishes, auto-closes after 5s) -->
 <div
   class="tg-win-popup-backdrop"
   id="tgWinPopupModal"
@@ -1340,6 +1340,7 @@ header .logo img,
 <script>
   (function () {
     const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
+    const POPUP_AUTO_CLOSE_MS = 5000; // 5 seconds
     const SPIN_STATE_KEY = "tg_rs_puram_bonus_spin_state_v1";
     const OFFERS_BY_PHONE_KEY = "tg_rs_puram_won_offers_v1";
     const SLICES = [
@@ -1370,6 +1371,33 @@ header .logo img,
     const statusMsg = document.getElementById("tgStatusMsg");
 
     if (!section || !canvas || !form || !phoneInput || !tryLuckBtn) return;
+
+    let popupCloseTimer = null;
+
+    function clearPopupTimer() {
+      if (popupCloseTimer !== null) {
+        clearTimeout(popupCloseTimer);
+        popupCloseTimer = null;
+      }
+    }
+
+    function closeWinPopup() {
+      clearPopupTimer();
+      if (winPopup) {
+        winPopup.hidden = true;
+      }
+    }
+
+    function showWinPopupWithAutoClose(message) {
+      if (!winPopup || !winPopupText) return;
+      clearPopupTimer();
+      winPopupText.textContent = message;
+      winPopup.hidden = false;
+
+      popupCloseTimer = setTimeout(() => {
+        closeWinPopup();
+      }, POPUP_AUTO_CLOSE_MS);
+    }
 
     function getSpinState() {
       try {
@@ -1413,12 +1441,6 @@ header .logo img,
       closeBtn.addEventListener("click", () => {
         section.classList.add("is-spun-out");
       });
-    }
-
-    function closeWinPopup() {
-      if (winPopup) {
-        winPopup.hidden = true;
-      }
     }
 
     if (closeWinPopupBtn) {
@@ -1579,16 +1601,13 @@ header .logo img,
 
         setTimeout(() => {
           wheelStage.classList.add("is-hidden");
-          if (winPopup && winPopupText) {
-            winPopupText.textContent = `congratulations you won ${pct} off offer`;
-            winPopup.hidden = false;
-          }
+          showWinPopupWithAutoClose(`congratulations you won ${pct} off offer`);
         }, 420);
       }, 4300);
     });
   })();
-</script>
-  
+</script> 
+
   <section class="hero-slider" id="top" aria-label="Salon Showcase">
     <div class="slides-track">
       <!-- Slide 1 -->
