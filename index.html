@@ -965,6 +965,7 @@ header .logo img,
     </div>
   </div>
 </section>
+  
 <!-- Add this inside your <head> if not already present -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1012,12 +1013,9 @@ header .logo img,
     <!-- Blank line -->
     <div class="tg-spacer" aria-hidden="true"></div>
 
-    <!-- 5. Single-spin rule + WhatsApp info for visitor -->
+    <!-- 5. Single-spin rule -->
     <p class="tg-spin-note">
       *you can only spin once
-    </p>
-    <p class="tg-wa-visitor-note">
-      When you spin, your phone number and won offer will be sent to TONI&amp;GUY on WhatsApp (95008 39097) so it can be applied once on your booking.
     </p>
 
     <!-- 6. Phone number input + TRY LUCK button -->
@@ -1043,7 +1041,7 @@ header .logo img,
       <p class="tg-status-msg" id="tgStatusMsg" role="status" aria-live="polite"></p>
     </form>
 
-    <!-- 7. Black-and-white 12-slice wheel + pointer -->
+    <!-- 7. Black-and-white 12-slice wheel + pointer (vanishes on spin finish) -->
     <div class="tg-wheel-stage" id="tgWheelStage">
       <div class="tg-wheel-pointer" aria-hidden="true">▼</div>
       <canvas
@@ -1054,17 +1052,31 @@ header .logo img,
         aria-label="12-slice black and white bonus wheel"
       ></canvas>
     </div>
-
-    <!-- 8. Post-win Pacifico banner -->
-    <div
-      id="tgWonOfferBanner"
-      class="tg-won-banner"
-      style="display: none;"
-      role="status"
-      aria-live="polite"
-    ></div>
   </div>
 </section>
+
+<!-- 8. Pacifico Win Popup (appears after wheel vanishes) -->
+<div
+  class="tg-win-popup-backdrop"
+  id="tgWinPopupModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="tgWinPopupText"
+  hidden
+>
+  <div class="tg-win-popup-box">
+    <button
+      type="button"
+      id="tgCloseWinPopupBtn"
+      class="tg-close-btn"
+      aria-label="Close reward popup"
+      title="Close"
+    >
+      &times;
+    </button>
+    <p id="tgWinPopupText" class="tg-win-popup-text"></p>
+  </div>
+</div>
 
 <style>
   .tg-spinner-section {
@@ -1167,17 +1179,9 @@ header .logo img,
   }
 
   .tg-spin-note {
-    margin: 0 0 6px;
+    margin: 0 0 14px;
     font-size: 0.88rem;
     color: #cccccc;
-  }
-
-  .tg-wa-visitor-note {
-    margin: 0 auto 14px;
-    max-width: 420px;
-    font-size: 0.84rem;
-    line-height: 1.45;
-    color: #b8b8b8;
   }
 
   .tg-spinner-controls {
@@ -1185,7 +1189,7 @@ header .logo img,
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    margin-bottom: 22px;
+    margin-bottom: 16px;
   }
 
   .tg-phone-input {
@@ -1246,12 +1250,12 @@ header .logo img,
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: opacity 0.45s ease, transform 0.45s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease;
   }
 
   .tg-wheel-stage.is-hiding {
     opacity: 0;
-    transform: scale(0.88);
+    transform: scale(0.85);
     pointer-events: none;
   }
 
@@ -1281,16 +1285,40 @@ header .logo img,
     transition: transform 4.2s cubic-bezier(0.17, 0.89, 0.22, 1);
   }
 
-  .tg-won-banner {
-    margin-top: 14px;
-    padding: 18px 16px;
-    border: 1.5px solid #ffffff;
-    border-radius: 10px;
-    background: #000000;
-    color: #ffffff;
+  .tg-win-popup-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+    box-sizing: border-box;
+  }
+
+  .tg-win-popup-backdrop[hidden] {
+    display: none;
+  }
+
+  .tg-win-popup-box {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: #0d0d0d;
+    border: 2px solid #ffffff;
+    border-radius: 14px;
+    padding: 44px 24px 36px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .tg-win-popup-text {
+    margin: 0;
     font-family: "Pacifico", cursive;
-    font-size: 1.35rem;
+    font-size: 1.55rem;
     line-height: 1.45;
+    color: #ffffff;
   }
 
   @media (max-width: 480px) {
@@ -1303,8 +1331,8 @@ header .logo img,
       font-size: 1.55rem;
     }
 
-    .tg-won-banner {
-      font-size: 1.15rem;
+    .tg-win-popup-text {
+      font-size: 1.25rem;
     }
   }
 </style>
@@ -1314,7 +1342,6 @@ header .logo img,
     const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
     const SPIN_STATE_KEY = "tg_rs_puram_bonus_spin_state_v1";
     const OFFERS_BY_PHONE_KEY = "tg_rs_puram_won_offers_v1";
-    const SALON_WHATSAPP_NUMBER = "919500839097";
     const SLICES = [
       "5% OFF",
       "10% OFF",
@@ -1333,7 +1360,9 @@ header .logo img,
     const section = document.getElementById("tgBonusSpinnerSection");
     const closeBtn = document.getElementById("tgCloseSpinnerBtn");
     const wheelStage = document.getElementById("tgWheelStage");
-    const wonBanner = document.getElementById("tgWonOfferBanner");
+    const winPopup = document.getElementById("tgWinPopupModal");
+    const winPopupText = document.getElementById("tgWinPopupText");
+    const closeWinPopupBtn = document.getElementById("tgCloseWinPopupBtn");
     const canvas = document.getElementById("tgBwWheel");
     const form = document.getElementById("tgSpinForm");
     const phoneInput = document.getElementById("tgPhoneInput");
@@ -1386,6 +1415,24 @@ header .logo img,
       });
     }
 
+    function closeWinPopup() {
+      if (winPopup) {
+        winPopup.hidden = true;
+      }
+    }
+
+    if (closeWinPopupBtn) {
+      closeWinPopupBtn.addEventListener("click", closeWinPopup);
+    }
+
+    if (winPopup) {
+      winPopup.addEventListener("click", (e) => {
+        if (e.target === winPopup) {
+          closeWinPopup();
+        }
+      });
+    }
+
     function normalizePhone(val) {
       const digits = (val || "").replace(/\D/g, "");
       return digits.length > 10 ? digits.slice(-10) : digits;
@@ -1421,20 +1468,6 @@ header .logo img,
       existing[phone] = record;
       localStorage.setItem(OFFERS_BY_PHONE_KEY, JSON.stringify(existing));
       return record;
-    }
-
-    function openWhatsAppForSpin(phone, offerText) {
-      const message =
-        `TONI&GUY R.S. Puram Spin Bonus\n` +
-        `Customer Number: ${phone}\n` +
-        `Won Offer: ${offerText}\n` +
-        `Usage: One-time booking offer`;
-
-      const waUrl = `https://wa.me/${SALON_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
-      if (!win) {
-        window.location.href = waUrl;
-      }
     }
 
     const ctx = canvas.getContext("2d");
@@ -1541,18 +1574,16 @@ header .logo img,
 
         record24HourCooldown(phone, saved.offer);
 
-        if (wonBanner) {
-          wonBanner.textContent = `congratulations you won ${pct} off offer`;
-          wonBanner.style.display = "block";
-        }
-
-        statusMsg.textContent = `Sending ${phone} & ${saved.offer} to TONI&GUY on WhatsApp...`;
-        openWhatsAppForSpin(phone, saved.offer);
-
+        statusMsg.textContent = "";
         wheelStage.classList.add("is-hiding");
+
         setTimeout(() => {
           wheelStage.classList.add("is-hidden");
-        }, 480);
+          if (winPopup && winPopupText) {
+            winPopupText.textContent = `congratulations you won ${pct} off offer`;
+            winPopup.hidden = false;
+          }
+        }, 420);
       }, 4300);
     });
   })();
