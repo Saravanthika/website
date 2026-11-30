@@ -347,7 +347,6 @@
   </style>
 </head>
 <body>
-<!-- 12 background copies of TG.png -->
 <div class="tg-bg-twelve-grid" id="tgBgTwelveGrid" aria-hidden="true">
   <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
   <span class="tg-bg-tile"><img src="TG.png" alt="" /></span>
@@ -372,23 +371,22 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    gap: 24px;
-    padding: 24px;
+    gap: 0;
+    padding: 0;
   }
 
   .tg-bg-tile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     opacity: 0.22;
   }
 
   .tg-bg-tile img {
-    max-width: 120px;
-    max-height: 120px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
     user-select: none;
   }
 
@@ -396,33 +394,11 @@
     .tg-bg-twelve-grid {
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(4, 1fr);
-      gap: 14px;
-      padding: 14px;
-    }
-
-    .tg-bg-tile img {
-      max-width: 82px;
-      max-height: 82px;
+      gap: 0;
+      padding: 0;
     }
   }
 </style>
-
-<script>
-  (function () {
-    const candidates = ["TG.png", "tg.png", "images/TG.png", "images/tg.png"];
-    const imgs = document.querySelectorAll("#tgBgTwelveGrid img");
-
-    imgs.forEach((img) => {
-      let idx = 0;
-      img.addEventListener("error", () => {
-        idx += 1;
-        if (idx < candidates.length) {
-          img.src = candidates[idx];
-        }
-      });
-    });
-  })();
-</script> 
   <main class="booking-wrap">
     <div class="top-bar">
       <a href="index.html" class="back-link">&larr; Back to Home</a>
