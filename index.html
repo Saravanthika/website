@@ -818,42 +818,34 @@ nav {
   box-sizing: border-box;
 }
 
-/* Make the logo link fill the navbar height */
-header a:has(img),
-.navbar a:has(img),
-nav a:has(img) {
-  height: 100%;
-  display: flex;
-  align-items: center;
-}
-
-/* Slightly larger logo image matching navbar height */
-header img,
-.navbar img,
-nav img {
-  height: 100%;
-  max-height: 82px;
-  width: auto;
-  object-fit: contain;
-  display: block;
+/* Force the navbar logo to match the navbar height */
+header a img,
+.navbar a img,
+nav a img,
+header .navbar-brand img,
+.navbar .navbar-brand img,
+header .logo img,
+.navbar .logo img {
+  height: 78px !important;
+  max-height: 78px !important;
+  width: auto !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  display: block !important;
 }
 
 @media (max-width: 768px) {
-  header,
-  .navbar,
-  nav {
-    height: 78px;
-    min-height: 78px;
-    padding-top: 6px;
-    padding-bottom: 6px;
+  header a img,
+  .navbar a img,
+  nav a img,
+  header .navbar-brand img,
+  .navbar .navbar-brand img,
+  header .logo img,
+  .navbar .logo img {
+    height: 62px !important;
+    max-height: 62px !important;
   }
-
-  header img,
-  .navbar img,
-  nav img {
-    max-height: 66px;
-  }
-}  
+}
     
   </style>
 </head>
