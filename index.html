@@ -914,7 +914,7 @@ header .logo img,
     <a href="booking.html" class="topbar-book-btn">Book Now</a>
   </div>
 </header>
-
+  
 <!-- Add this inside your <head> if not already present -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -929,17 +929,29 @@ header .logo img,
     <div class="strip-train-loop">
       <!-- First Train Set -->
       <div class="train-set">
+        <!-- Smoke streaming backward above this train's coaches only -->
+        <div class="tg-coach-smoke-lane" aria-hidden="true">
+          <span class="tg-smoke-puff tg-smoke-puff--1">
+            <span class="tg-smoke-cloud"></span>
+            <span class="tg-smoke-label">TONI&amp;GUY RS PURAM</span>
+          </span>
+          <span class="tg-smoke-puff tg-smoke-puff--2">
+            <span class="tg-smoke-cloud"></span>
+            <span class="tg-smoke-label">TONI&amp;GUY RS PURAM</span>
+          </span>
+          <span class="tg-smoke-puff tg-smoke-puff--3">
+            <span class="tg-smoke-cloud"></span>
+            <span class="tg-smoke-label">TONI&amp;GUY RS PURAM</span>
+          </span>
+          <span class="tg-smoke-puff tg-smoke-puff--4">
+            <span class="tg-smoke-cloud"></span>
+            <span class="tg-smoke-label">TONI&amp;GUY RS PURAM</span>
+          </span>
+        </div>
+
         <div class="train-engine">
           <span class="train-headlight"></span>
           <span class="train-engine-badge">T&amp;G</span>
-
-          <!-- Smoke puffs carrying TONI&GUY RS PURAM again and again -->
-          <div class="train-smoke-plume" aria-hidden="true">
-            <span class="tg-smoke-puff tg-smoke-puff--1">TONI&amp;GUY RS PURAM</span>
-            <span class="tg-smoke-puff tg-smoke-puff--2">TONI&amp;GUY RS PURAM</span>
-            <span class="tg-smoke-puff tg-smoke-puff--3">TONI&amp;GUY RS PURAM</span>
-            <span class="tg-smoke-puff tg-smoke-puff--4">TONI&amp;GUY RS PURAM</span>
-          </div>
         </div>
 
         <div class="train-car">RS PURAM TONI &amp; GUY</div>
@@ -959,17 +971,28 @@ header .logo img,
 
       <!-- Duplicate Train Set for Seamless Infinite Loop -->
       <div class="train-set" aria-hidden="true">
+        <div class="tg-coach-smoke-lane">
+          <span class="tg-smoke-puff tg-smoke-puff--1">
+            <span class="tg-smoke-cloud"></span>
+            <span class="tg-smoke-label">TONI&amp;GUY RS PURAM</span>
+          </span>
+          <span class="tg-smoke-puff tg-smoke-puff--2">
+            <span class="tg-smoke-cloud"></span>
+            <span class="tg-smoke-label">TONI&amp;GUY RS PURAM</span>
+          </span>
+          <span class="tg-smoke-puff tg-smoke-puff--3">
+            <span class="tg-smoke-cloud"></span>
+            <span class="tg-smoke-label">TONI&amp;GUY RS PURAM</span>
+          </span>
+          <span class="tg-smoke-puff tg-smoke-puff--4">
+            <span class="tg-smoke-cloud"></span>
+            <span class="tg-smoke-label">TONI&amp;GUY RS PURAM</span>
+          </span>
+        </div>
+
         <div class="train-engine">
           <span class="train-headlight"></span>
           <span class="train-engine-badge">T&amp;G</span>
-
-          <!-- Smoke puffs carrying TONI&GUY RS PURAM again and again -->
-          <div class="train-smoke-plume">
-            <span class="tg-smoke-puff tg-smoke-puff--1">TONI&amp;GUY RS PURAM</span>
-            <span class="tg-smoke-puff tg-smoke-puff--2">TONI&amp;GUY RS PURAM</span>
-            <span class="tg-smoke-puff tg-smoke-puff--3">TONI&amp;GUY RS PURAM</span>
-            <span class="tg-smoke-puff tg-smoke-puff--4">TONI&amp;GUY RS PURAM</span>
-          </div>
         </div>
 
         <div class="train-car">RS PURAM TONI &amp; GUY</div>
@@ -991,117 +1014,157 @@ header .logo img,
 </section>
 
 <style>
-  /* Allow smoke clouds to rise above the train track without getting clipped */
   section.neat-rotator-section.tg-train-with-smoke,
   .tg-train-with-smoke .strip-train-stage,
-  .tg-train-with-smoke .strip-train-loop,
+  .tg-train-with-smoke .strip-train-loop {
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+  }
+
+  /* Keep each train set's smoke bounded to its own train length so gaps between trains also have smoke gaps */
   .tg-train-with-smoke .train-set {
-    overflow: visible !important;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
   }
 
   .tg-train-with-smoke .strip-train-stage {
     position: relative;
-    padding-top: 68px;
+    padding-top: 76px;
   }
 
-  .tg-train-with-smoke .train-engine {
-    position: relative;
-    z-index: 6;
-  }
-
-  /* Prevent text inside the gold engine from wrapping onto multiple vertical lines */
   .tg-train-with-smoke .train-engine,
   .tg-train-with-smoke .train-engine-badge {
+    position: relative;
+    z-index: 6;
     white-space: nowrap;
   }
 
-  .tg-train-with-smoke .train-smoke-plume {
+  .tg-train-with-smoke .tg-coach-smoke-lane {
     position: absolute;
-    left: 52%;
-    top: -4px;
-    width: 0;
-    height: 0;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 68px;
     pointer-events: none;
     z-index: 25;
   }
 
   .tg-train-with-smoke .tg-smoke-puff {
     position: absolute;
-    left: 0;
-    bottom: 0;
+    top: 18px;
+    left: 120px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    white-space: nowrap;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: radial-gradient(
-      circle at 35% 35%,
-      rgba(255, 255, 255, 0.98),
-      rgba(226, 226, 226, 0.85) 68%,
-      rgba(175, 175, 175, 0.35) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow:
-      0 2px 12px rgba(0, 0, 0, 0.45),
-      0 0 14px rgba(255, 255, 255, 0.5);
-    color: #0d0d0d;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.07em;
     opacity: 0;
-    transform: translate3d(-50%, 0, 0) scale(0.55);
-    animation: tgSmokeLoopRepeat 4.8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    transform: translate3d(0, 8px, 0) scale(0.55);
+    animation: tgSmokeBackwardInSet 5.6s linear infinite;
   }
 
-  .tg-train-with-smoke .tg-smoke-puff--1 {
-    animation-delay: 0s;
+  .tg-train-with-smoke .tg-smoke-cloud {
+    position: absolute;
+    width: 156px;
+    height: 46px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 22% 55%, rgba(255, 255, 255, 0.88) 0%, rgba(215, 215, 215, 0.45) 45%, transparent 72%),
+      radial-gradient(circle at 52% 38%, rgba(255, 255, 255, 0.95) 0%, rgba(225, 225, 225, 0.5) 48%, transparent 74%),
+      radial-gradient(circle at 80% 58%, rgba(240, 240, 240, 0.85) 0%, rgba(195, 195, 195, 0.4) 46%, transparent 72%);
+    filter: blur(7px);
+    z-index: 1;
   }
 
-  .tg-train-with-smoke .tg-smoke-puff--2 {
-    animation-delay: 1.2s;
+  .tg-train-with-smoke .tg-smoke-cloud::before,
+  .tg-train-with-smoke .tg-smoke-cloud::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(8px);
   }
 
-  .tg-train-with-smoke .tg-smoke-puff--3 {
-    animation-delay: 2.4s;
+  .tg-train-with-smoke .tg-smoke-cloud::before {
+    width: 68px;
+    height: 40px;
+    left: 14px;
+    top: -12px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.82) 0%, transparent 72%);
   }
 
-  .tg-train-with-smoke .tg-smoke-puff--4 {
-    animation-delay: 3.6s;
+  .tg-train-with-smoke .tg-smoke-cloud::after {
+    width: 76px;
+    height: 42px;
+    right: 12px;
+    top: -10px;
+    background: radial-gradient(circle, rgba(245, 245, 245, 0.78) 0%, transparent 72%);
   }
 
-  @keyframes tgSmokeLoopRepeat {
+  .tg-train-with-smoke .tg-smoke-label {
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+    padding: 3px 12px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #111111;
+    text-shadow:
+      0 0 8px rgba(255, 255, 255, 0.96),
+      0 0 14px rgba(255, 255, 255, 0.85);
+  }
+
+  .tg-train-with-smoke .tg-smoke-puff--1 { animation-delay: 0s; }
+  .tg-train-with-smoke .tg-smoke-puff--2 { animation-delay: 1.4s; }
+  .tg-train-with-smoke .tg-smoke-puff--3 { animation-delay: 2.8s; }
+  .tg-train-with-smoke .tg-smoke-puff--4 { animation-delay: 4.2s; }
+
+  @keyframes tgSmokeBackwardInSet {
     0% {
       opacity: 0;
-      transform: translate3d(-50%, 4px, 0) scale(0.55);
+      transform: translate3d(0px, 12px, 0) scale(0.55);
+      filter: blur(2px);
     }
-    15% {
-      opacity: 0.96;
-      transform: translate3d(-56%, -16px, 0) scale(0.86);
+    12% {
+      opacity: 0.94;
+      transform: translate3d(-90px, -6px, 0) scale(0.88);
+      filter: blur(0.6px);
     }
     55% {
-      opacity: 0.88;
-      transform: translate3d(-72%, -38px, 0) scale(1.02);
+      opacity: 0.84;
+      transform: translate3d(-380px, -14px, 0) scale(1.02);
+      filter: blur(1px);
     }
     85% {
       opacity: 0.35;
-      transform: translate3d(-86%, -56px, 0) scale(1.12);
+      transform: translate3d(-580px, -10px, 0) scale(1.14);
+      filter: blur(2px);
     }
     100% {
       opacity: 0;
-      transform: translate3d(-96%, -66px, 0) scale(1.18);
+      transform: translate3d(-720px, -4px, 0) scale(1.24);
+      filter: blur(3.5px);
     }
   }
 
   @media (max-width: 520px) {
     .tg-train-with-smoke .strip-train-stage {
-      padding-top: 58px;
+      padding-top: 66px;
     }
 
     .tg-train-with-smoke .tg-smoke-puff {
-      font-size: 0.56rem;
-      padding: 4px 10px;
+      left: 75px;
+    }
+
+    .tg-train-with-smoke .tg-smoke-cloud {
+      width: 128px;
+      height: 40px;
+    }
+
+    .tg-train-with-smoke .tg-smoke-label {
+      font-size: 0.54rem;
     }
   }
 </style>
