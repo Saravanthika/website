@@ -541,6 +541,51 @@
     height: 170px !important;
   }
 }
+
+  /* Slightly taller top navigation bar */
+header,
+.navbar,
+nav {
+  min-height: 92px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Give the logo and BOOK NOW button slightly more presence */
+header img,
+.navbar img,
+nav img {
+  max-height: 68px;
+  width: auto;
+  display: block;
+}
+
+header .btn,
+header button,
+header a[href*="book"],
+.navbar a,
+nav a {
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  header,
+  .navbar,
+  nav {
+    min-height: 76px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  header img,
+  .navbar img,
+  nav img {
+    max-height: 54px;
+  }
+}  
   </style>
 </head>
 <body>
