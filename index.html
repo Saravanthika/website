@@ -10,20 +10,51 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Pacifico&family=Shadows+Into+Light&display=swap" rel="stylesheet">
   <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+
+    img,
+    iframe,
+    canvas {
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: clamp(16px, 4vw, 32px);
+      padding-right: clamp(16px, 4vw, 32px);
+    }
+
+    /* Responsive Category Cards Grid */
     .category-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: clamp(14px, 2.5vw, 22px);
       margin-top: 20px;
     }
+
     .category-card {
       position: relative;
       overflow: hidden;
-      min-height: 165px;
+      min-height: clamp(150px, 22vw, 195px);
       background-size: cover;
       background-position: center top;
       border: 2px solid transparent;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 22px 18px;
       text-align: center;
       color: #ffffff;
@@ -35,6 +66,7 @@
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     }
+
     .category-card::before {
       content: "";
       position: absolute;
@@ -43,17 +75,21 @@
       z-index: 0;
       transition: background 0.25s ease;
     }
+
     .category-card:hover {
       transform: translateY(-3px);
       border-color: rgba(255, 255, 255, 0.65);
     }
+
     .category-card.active {
       border-color: #ffffff;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
     }
+
     .category-card.active::before {
       background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0.45) 100%);
     }
+
     .category-card h3,
     .category-card span {
       position: relative;
@@ -61,40 +97,50 @@
       color: #ffffff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
     }
+
     .category-card h3 {
       margin: 0 0 6px;
-      font-size: 1.25rem;
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
     }
+
     .category-card span {
       font-size: 0.85rem;
       opacity: 0.92;
     }
+
     .cat-hair-bg {
       background-image: url("images/haircut.jpg");
     }
+
     .cat-skin-bg {
       background-image: url("images/skin.jpg");
     }
+
     .cat-makeup-bg {
       background-image: url("images/makeup.jpg");
     }
+
     .cat-chemical-bg {
       background-image: url("images/chemical.jpg");
     }
+
     .category-panel {
       display: none;
       margin-top: 24px;
       background: #ffffff;
       border: 1px solid #e5e5e5;
       border-radius: 12px;
-      padding: 24px;
+      padding: clamp(18px, 3vw, 28px);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
     }
+
     .category-panel.active {
       display: block;
     }
+
     .panel-header-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -102,24 +148,48 @@
       border-bottom: 1px solid #eeeeee;
       padding-bottom: 10px;
     }
+
     .category-panel h3 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
     }
-    .back-to-cats-btn {
-      padding: 6px 14px;
+
+    /* Bigger gold All Categories button with gleaming silver Pacifico text */
+    .back-to-cats-btn,
+    #services.has-category-bg .back-to-cats-btn {
+      padding: 12px 26px;
       border-radius: 999px;
-      border: 1px solid #d4af37;
-      background: transparent;
-      color: #d4af37;
-      font-size: 0.85rem;
-      font-weight: 600;
+      border: 2px solid #fff3c4;
+      background: linear-gradient(135deg, #f5d687 0%, #d4af37 52%, #b88a1e 100%) !important;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.75);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .back-to-cats-btn:hover {
-      background: #d4af37;
-      color: #111111;
+
+    .back-to-cats-btn .silver-text {
+      font-family: "Pacifico", cursive !important;
+      font-weight: 400 !important;
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      background: linear-gradient(120deg, #ffffff 0%, #d8dee6 35%, #f8fafc 55%, #aeb6c2 80%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
     }
+
+    .back-to-cats-btn:hover,
+    #services.has-category-bg .back-to-cats-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: #ffffff;
+      filter: brightness(1.06);
+      box-shadow: 0 12px 28px rgba(245, 214, 135, 0.48), inset 0 1px 3px rgba(255, 255, 255, 0.85);
+    }
+
     .service-tags {
       display: flex;
       flex-wrap: wrap;
@@ -128,6 +198,7 @@
       padding: 0;
       margin: 0;
     }
+
     .service-tags li {
       background: #f5f5f5;
       color: #111111;
@@ -145,6 +216,7 @@
       background-repeat: no-repeat;
       color: #ffffff;
     }
+
     #services.has-category-bg::before {
       content: "";
       position: absolute;
@@ -152,36 +224,18 @@
       background: rgba(10, 10, 10, 0.72);
       z-index: 0;
     }
+
     #services.has-category-bg > .container {
       position: relative;
       z-index: 1;
-    }
-    #services.has-category-bg h2,
-    #services.has-category-bg > .container > p {
-      color: #ffffff;
-    }
-    #services.has-category-bg .category-panel {
-      background: rgba(15, 15, 15, 0.84);
-      border-color: rgba(245, 214, 135, 0.6);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-    #services.has-category-bg .panel-header-row {
-      border-bottom-color: rgba(245, 214, 135, 0.35);
-    }
-    #services.has-category-bg .category-panel h3 {
-      color: #f5d687;
-    }
-    #services.has-category-bg .service-tags li {
-      background: rgba(245, 214, 135, 0.16);
-      color: #f5d687;
-      border: 1px solid rgba(245, 214, 135, 0.7);
-      font-weight: 600;
-    }
-
-    #services.has-category-bg > .container {
       min-height: 460px;
       display: flex;
       flex-direction: column;
+    }
+
+    #services.has-category-bg h2,
+    #services.has-category-bg > .container > p {
+      color: #ffffff;
     }
 
     #services.has-category-bg .category-panel.active {
@@ -201,39 +255,32 @@
     }
 
     #services.has-category-bg .category-panel h3 {
-      font-size: 1.75rem;
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      color: #f5d687;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
     }
 
-    #services.has-category-bg .back-to-cats-btn {
-      background: rgba(15, 15, 15, 0.72);
-      backdrop-filter: blur(4px);
-    }
-
-    /* Clean 2-per-row grid for the gold service pills over the category picture */
     #services.has-category-bg .service-tags {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px 22px;
-      max-width: 780px;
+      gap: 14px 20px;
+      width: 100%;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 16px 12px 32px;
-      min-height: auto;
+      padding: 12px 4px 28px;
     }
 
     #services.has-category-bg .service-tags li {
-      font-size: 1.12rem;
+      font-size: clamp(0.95rem, 1.8vw, 1.12rem);
       font-weight: 700;
       text-align: center;
-      padding: 14px 20px;
+      padding: 13px 16px;
       border-radius: 999px;
       background: linear-gradient(135deg, #f5d687 0%, #d4af37 50%, #c59b27 100%);
       color: #0b0b0b;
       border: 1px solid #fff0b8;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
       cursor: pointer;
-      transform: none;
-      margin-right: 0;
       transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -243,24 +290,14 @@
       box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45);
     }
 
-    #services.has-category-bg .service-tags li:nth-child(3n + 1),
-    #services.has-category-bg .service-tags li:nth-child(3n + 2),
-    #services.has-category-bg .service-tags li:nth-child(4n) {
-      transform: none;
-      margin-right: 0;
-    }
-
-    @media (max-width: 560px) {
+    @media (max-width: 480px) {
       #services.has-category-bg .service-tags {
-        gap: 12px 12px;
-      }
-      #services.has-category-bg .service-tags li {
-        font-size: 0.98rem;
-        padding: 11px 12px;
+        grid-template-columns: 1fr;
+        gap: 10px;
       }
     }
 
-    /* Decade of Styling Typography */
+    /* Typography */
     #about h2 {
       font-family: "Pacifico", cursive;
       font-weight: 400;
@@ -272,14 +309,13 @@
 
     #about p {
       font-family: "Shadows Into Light", cursive;
-      font-size: 1.3rem;
+      font-size: clamp(1.15rem, 2.2vw, 1.35rem);
       letter-spacing: 0.04em;
       line-height: 1.6;
       max-width: 780px;
       margin: 0;
     }
 
-    /* Match all section and card headings to the "Over a Decade of Styling Excellence" heading */
     h1,
     h2,
     h3,
@@ -296,305 +332,86 @@
       color: #d4af37 !important;
     }
 
-    /* Slightly taller navbar + larger, clearer logo */
-    .site-topbar,
+    /* Responsive Top Navigation Bar */
+    header.site-topbar {
+      width: 100%;
+      min-height: 82px;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+    }
+
     .site-topbar .topbar-inner {
-      min-height: 76px;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(12px, 3vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .brand-logo-link {
       display: inline-flex;
       align-items: center;
       text-decoration: none;
-      padding: 6px 0;
+      flex-shrink: 1;
+      min-width: 0;
     }
 
     .navbar-logo-img {
       display: block;
-      height: 58px;
-      width: auto;
-      max-width: 280px;
-      object-fit: contain;
+      height: clamp(42px, 7vw, 68px) !important;
+      width: auto !important;
+      max-width: min(52vw, 260px) !important;
+      object-fit: contain !important;
     }
 
-    @media (max-width: 560px) {
-      .site-topbar,
-      .site-topbar .topbar-inner {
-        min-height: 64px;
-      }
-
-      .navbar-logo-img {
-        height: 46px;
-        max-width: 220px;
-      }
-    }
-    @media (max-width: 560px) {
-      .navbar-logo-img {
-        height: 36px;
-        max-width: 175px;
-      }
-    }
-
-    /* Compact height now that the center rotating box is removed */
-    .neat-rotator-section {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      padding: 20px 0 26px;
-      min-height: auto;
-    }
-
-    .neat-rotator-section .strip-train-stage {
-      position: relative;
-      transform: none;
-      top: auto;
-    }
-
-    .train-set {
+    .topbar-actions-group {
       display: flex;
-      align-items: flex-end;
-      gap: 12px;
+      align-items: center;
+      gap: clamp(6px, 1.5vw, 12px);
+      flex-shrink: 0;
     }
 
-    /* Taller text coaches */
-    .train-car {
-      min-width: max-content;
-      height: 210px;
-      padding: 14px 26px;
-      font-size: 1.2rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .tg-nav-spin-btn {
+      background: #ffffff;
+      color: #0b0b0b;
+      border: 1px solid #ffffff;
+      border-radius: 999px;
+      padding: clamp(7px, 1.4vw, 10px) clamp(12px, 2.2vw, 18px);
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.7rem, 1.5vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
       white-space: nowrap;
-      box-sizing: border-box;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
-    /* Taller photo coaches */
-    .train-photo-coach {
-      width: 300px;
-      height: 225px;
-      padding: 6px;
-      background: #0d0d0d;
-      border: 2px solid #d4af37;
-      border-radius: 10px 10px 6px 6px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-      box-sizing: border-box;
+    .tg-nav-spin-btn:hover {
+      background: #f0f0f0;
+      transform: translateY(-1px);
     }
 
-    .train-photo-coach img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-      display: block;
-    }
-
-    @media (max-width: 768px) {
-      .neat-rotator-section {
-        padding: 16px 0 20px;
-      }
-
-      .train-car {
-        height: 155px;
-        padding: 10px 18px;
-        font-size: 1rem;
-      }
-
-      .train-photo-coach {
-        width: 220px;
-        height: 165px;
-      }
-    }
-    .train-photo-coach img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-      display: block;
-    }
-
-    @media (max-width: 768px) {
-      .neat-rotator-section {
-        padding: 18px 0 22px;
-      }
-
-      .train-car {
-        height: 118px;
-        padding: 8px 16px;
-        font-size: 0.95rem;
-      }
-
-      .train-photo-coach {
-        width: 205px;
-        height: 126px;
-      }
-    }
-    /* Pause train gently on hover so visitors can view the photo coaches */
-    .strip-train-stage:hover .strip-train-loop {
-      animation-play-state: paused;
-    }
-
-    @media (max-width: 768px) {
-      .train-photo-coach {
-        width: 135px;
-        height: 90px;
-      }
-    }
-
-    /* Section right below the navbar */
-    .neat-rotator-section {
-      position: relative;
-      width: 100%;
-      height: 310px;
-      overflow: hidden;
-      padding: 16px 0;
-      box-sizing: border-box;
-      display: flex;
-      align-items: center;
-    }
-
-    /* Override the old bottom-pinned stage so it fills the section height */
-    .neat-rotator-section .strip-train-stage {
-      position: relative !important;
-      top: auto !important;
-      bottom: auto !important;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: flex-end;
-      padding-bottom: 10px;
-    }
-
-    .train-set {
-      display: flex;
-      align-items: flex-end;
-      gap: 14px;
-    }
-
-    /* Tall Engine */
-    .neat-rotator-section .train-engine {
-      height: 255px !important;
-      min-width: 115px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Tall Text Coaches */
-    .neat-rotator-section .train-car {
-      height: 255px !important;
-      min-width: max-content;
-      padding: 16px 28px;
-      font-size: 1.3rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .topbar-book-btn {
       white-space: nowrap;
-      box-sizing: border-box;
+      font-size: clamp(0.7rem, 1.5vw, 0.82rem) !important;
+      padding: clamp(7px, 1.4vw, 10px) clamp(12px, 2.2vw, 18px) !important;
     }
 
-    /* Tall Photo Coaches */
-    .neat-rotator-section .train-photo-coach {
-      width: 340px !important;
-      height: 255px !important;
-      padding: 8px;
-      background: #0d0d0d;
-      border: 2px solid #d4af37;
-      border-radius: 12px 12px 6px 6px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-      box-sizing: border-box;
-    }
-
-    .neat-rotator-section .train-photo-coach img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-      display: block;
-    }
-
-    @media (max-width: 768px) {
-      .neat-rotator-section {
-        height: 210px;
-        padding: 12px 0;
-      }
-
-      .neat-rotator-section .train-engine,
-      .neat-rotator-section .train-car {
-        height: 170px !important;
-        font-size: 1rem;
-      }
-
-      .neat-rotator-section .train-photo-coach {
-        width: 230px !important;
-        height: 170px !important;
-      }
-    }
-
-    /* Slightly taller top navigation bar */
-    header,
-    .navbar,
-    nav {
-      min-height: 92px;
-      padding-top: 12px;
-      padding-bottom: 12px;
-      display: flex;
-      align-items: center;
-      box-sizing: border-box;
-    }
-
-    /* Give the logo and BOOK NOW button slightly more presence */
-    header img,
-    .navbar img,
-    nav img {
-      max-height: 68px;
-      width: auto;
-      display: block;
-    }
-
-    header .btn,
-    header button,
-    header a[href*="book"],
-    .navbar a,
-    nav a {
-      font-size: 1rem;
-    }
-
-    @media (max-width: 768px) {
-      header,
-      .navbar,
-      nav {
-        min-height: 76px;
-        padding-top: 10px;
-        padding-bottom: 10px;
-      }
-
-      header img,
-      .navbar img,
-      nav img {
-        max-height: 54px;
-      }
-    }
-
-    /* Compact height around the shorter train */
+    /* Responsive Train Banner (Clipped safely so mobile never zooms out) */
     .neat-rotator-section {
       position: relative;
       width: 100%;
-      height: 135px;
-      overflow: hidden;
+      max-width: 100vw;
+      height: 145px;
+      overflow: clip !important;
       padding: 12px 0;
-      box-sizing: border-box;
       display: flex;
       align-items: center;
     }
@@ -608,664 +425,758 @@
       height: 100%;
       display: flex;
       align-items: flex-end;
+      padding-top: 66px;
       padding-bottom: 6px;
+      overflow: visible;
     }
 
     .train-set {
+      position: relative;
       display: flex;
       align-items: flex-end;
       gap: 12px;
+      flex-shrink: 0;
+      overflow-x: clip !important;
+      overflow-y: visible !important;
     }
 
-    /* Shorter Engine */
     .neat-rotator-section .train-engine {
-      height: 82px !important;
-      min-width: 96px;
+      position: relative;
+      z-index: 6;
+      height: 76px !important;
+      min-width: 92px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-sizing: border-box;
     }
 
-    /* Shorter Text Coaches */
     .neat-rotator-section .train-car {
-      height: 82px !important;
+      height: 76px !important;
       min-width: max-content;
       padding: 8px 20px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      box-sizing: border-box;
     }
 
     @media (max-width: 768px) {
       .neat-rotator-section {
-        height: 105px;
-        padding: 10px 0;
+        height: 124px;
+        padding: 8px 0;
+      }
+
+      .neat-rotator-section .strip-train-stage {
+        padding-top: 56px;
       }
 
       .neat-rotator-section .train-engine {
-        height: 64px !important;
-        min-width: 80px;
+        height: 58px !important;
+        min-width: 76px;
       }
 
       .neat-rotator-section .train-car {
-        height: 64px !important;
+        height: 58px !important;
         padding: 6px 14px;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
     }
 
-    /* Match navbar height cleanly */
-    header,
-    .navbar,
-    nav {
-      height: 96px;
-      min-height: 96px;
-      padding-top: 8px;
-      padding-bottom: 8px;
+    /* Steamer & Smoke */
+    .tg-train-with-smoke .tg-engine-steamer {
+      position: absolute;
+      left: 50%;
+      top: -13px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      z-index: 7;
+    }
+
+    .tg-train-with-smoke .tg-steamer-cap {
+      width: 14px;
+      height: 4px;
+      border-radius: 2px 2px 0 0;
+      background: linear-gradient(135deg, #e5c682, #c59e50);
+    }
+
+    .tg-train-with-smoke .tg-steamer-pipe {
+      width: 9px;
+      height: 10px;
+      border-radius: 1px 1px 2px 2px;
+      background: linear-gradient(180deg, #d6b36a 0%, #8e6d2c 100%);
+    }
+
+    .tg-train-with-smoke .tg-coach-smoke-lane {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 62px;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .tg-train-with-smoke .tg-smoke-puff {
+      position: absolute;
+      top: 6px;
+      left: 52px;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: tgSmokeForwardOverCoaches 7s linear infinite !important;
+    }
+
+    .tg-train-with-smoke .tg-smoke-cloud {
+      position: absolute;
+      width: 148px;
+      height: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 22% 55%, rgba(255, 255, 255, 0.88) 0%, rgba(215, 215, 215, 0.45) 45%, transparent 72%),
+        radial-gradient(circle at 52% 38%, rgba(255, 255, 255, 0.95) 0%, rgba(225, 225, 225, 0.5) 48%, transparent 74%),
+        radial-gradient(circle at 80% 58%, rgba(240, 240, 240, 0.85) 0%, rgba(195, 195, 195, 0.4) 46%, transparent 72%);
+      filter: blur(7px);
+      z-index: 1;
+    }
+
+    .tg-train-with-smoke .tg-smoke-label {
+      position: relative;
+      z-index: 2;
+      white-space: nowrap;
+      padding: 3px 12px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #111111;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.96), 0 0 14px rgba(255, 255, 255, 0.85);
+    }
+
+    .tg-train-with-smoke .tg-smoke-puff--1 { animation-delay: 0s !important; }
+    .tg-train-with-smoke .tg-smoke-puff--2 { animation-delay: -5.6s !important; }
+    .tg-train-with-smoke .tg-smoke-puff--3 { animation-delay: -4.2s !important; }
+    .tg-train-with-smoke .tg-smoke-puff--4 { animation-delay: -2.8s !important; }
+    .tg-train-with-smoke .tg-smoke-puff--5 { animation-delay: -1.4s !important; }
+
+    @keyframes tgSmokeForwardOverCoaches {
+      0% {
+        opacity: 0;
+        transform: translate3d(0px, 12px, 0) scale(0.55);
+      }
+      12% {
+        opacity: 0.94;
+        transform: translate3d(85px, -6px, 0) scale(0.88);
+      }
+      55% {
+        opacity: 0.84;
+        transform: translate3d(340px, -12px, 0) scale(1.02);
+      }
+      85% {
+        opacity: 0.35;
+        transform: translate3d(520px, -9px, 0) scale(1.12);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(660px, -4px, 0) scale(1.2);
+      }
+    }
+
+    /* Multi-Device Spin Wheel Overlay (Mobile, Tablet, Laptop & Desktop) */
+    .tg-spin-overlay[hidden] {
+      display: none !important;
+    }
+
+    .tg-spin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
       display: flex;
       align-items: center;
-      box-sizing: border-box;
+      justify-content: center;
+      padding: clamp(10px, 2.5vw, 24px);
+      background: rgba(8, 8, 10, 0.94);
+      backdrop-filter: blur(6px);
+      overflow-y: auto;
     }
 
-    /* Force the navbar logo to match the navbar height */
-    header a img,
-    .navbar a img,
-    nav a img,
-    header .navbar-brand img,
-    .navbar .navbar-brand img,
-    header .logo img,
-    .navbar .logo img {
-      height: 78px !important;
-      max-height: 78px !important;
-      width: auto !important;
-      max-width: none !important;
-      object-fit: contain !important;
-      display: block !important;
+    .tg-spin-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      background: #121215;
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      padding: clamp(18px, 3vw, 28px) clamp(14px, 3vw, 26px);
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
     }
 
-    @media (max-width: 768px) {
-      header a img,
-      .navbar a img,
-      nav a img,
-      header .navbar-brand img,
-      .navbar .navbar-brand img,
-      header .logo img,
-      .navbar .logo img {
-        height: 62px !important;
-        max-height: 62px !important;
+    .tg-spin-x-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      background: #1b1b20;
+      color: #ffffff;
+      font-size: 1.45rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .tg-spin-x-btn:hover {
+      background: #ffffff;
+      color: #0b0b0b;
+      transform: scale(1.06);
+    }
+
+    .tg-spin-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .tg-spin-logo-wrap img {
+      height: clamp(34px, 5vw, 46px);
+      width: auto;
+      object-fit: contain;
+    }
+
+    .tg-spin-eyebrow {
+      margin: 0 0 2px;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.68rem, 1.4vw, 0.78rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d4af37;
+    }
+
+    .tg-spin-heading {
+      margin: 0 0 4px;
+      font-family: "Pacifico", cursive !important;
+      font-size: clamp(1.55rem, 3.5vw, 2.05rem) !important;
+      color: #d4af37 !important;
+    }
+
+    .tg-spin-sub {
+      margin: 0 auto 14px;
+      max-width: 380px;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.78rem, 1.5vw, 0.88rem);
+      color: #dcdcdc;
+      line-height: 1.45;
+    }
+
+    /* Fluid square wheel box: big on phone, tablet, laptop & desktop without clipping */
+    .tg-spin-wheel-box {
+      position: relative;
+      width: min(82vw, 48vh, 410px);
+      height: min(82vw, 48vh, 410px);
+      min-width: 260px;
+      min-height: 260px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tg-spin-arrow {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 26px solid #ffffff;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
+    }
+
+    #tgSpinWheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 26px rgba(212, 175, 55, 0.38);
+      transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1);
+    }
+
+    .tg-spin-phone-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .tg-spin-phone-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      background: #0b0b0e;
+      color: #ffffff;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.95rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .tg-spin-phone-input::placeholder {
+      color: #9b9892;
+    }
+
+    .tg-spin-phone-input:focus {
+      border-color: #d4af37;
+    }
+
+    .tg-spin-trigger-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #f5d687 100%);
+      color: #0b0b0b;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .tg-spin-trigger-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .tg-spin-trigger-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .tg-spin-status-text {
+      min-height: 22px;
+      margin: 10px 0 0;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+      color: #f5d687;
+      font-weight: 600;
+    }
+
+    /* Location & Map Responsive Styles */
+    .tg-location-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      width: 100%;
+      max-width: 720px;
+      margin-top: 14px;
+    }
+
+    .tg-directions-btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border: 1.5px solid #ffffff;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .tg-directions-btn:hover {
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .tg-map-card {
+      width: 100%;
+      background: #ffffff;
+      color: #202124;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .tg-map-header {
+      width: 100%;
+      padding: 14px 18px;
+      background: #ffffff;
+      color: #202124;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tg-map-heading {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .tg-map-chevron {
+      font-size: 1.1rem;
+      line-height: 1;
+      color: #5f6368;
+      transition: transform 0.2s ease;
+    }
+
+    .tg-map-header[aria-expanded="false"] .tg-map-chevron {
+      transform: rotate(180deg);
+    }
+
+    .tg-map-collapsible[hidden] {
+      display: none;
+    }
+
+    .tg-map-frame-wrap {
+      width: 100%;
+      height: clamp(220px, 32vw, 300px);
+      background: #eaeaea;
+    }
+
+    .tg-map-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .tg-map-address {
+      margin: 0;
+      padding: 12px 16px 14px;
+      font-size: clamp(0.82rem, 1.5vw, 0.9rem);
+      line-height: 1.45;
+      color: #3c4043;
+      background: #ffffff;
+    }
+
+    /* Floating Stack Responsive Adjustment */
+    @media (max-width: 600px) {
+      #floatingStack {
+        right: 10px !important;
+        gap: 8px !important;
+      }
+
+      #floatingStack a {
+        width: 42px !important;
+        height: 42px !important;
       }
     }
   </style>
 </head>
 <body>
-  <script>
-    (function () {
-      function startRotator() {
-        var frame = document.getElementById("neatRotatorFrame");
-        if (!frame) return;
-
-        var slides = frame.querySelectorAll(".neat-slide");
-        var dots = frame.querySelectorAll(".neat-dot");
-        if (slides.length < 2) return;
-
-        var current = 0;
-
-        function goTo(idx) {
-          current = ((idx % slides.length) + slides.length) % slides.length;
-          for (var i = 0; i < slides.length; i++) {
-            if (i === current) {
-              slides[i].classList.add("is-active");
-            } else {
-              slides[i].classList.remove("is-active");
-            }
-          }
-          for (var j = 0; j < dots.length; j++) {
-            if (j === current) {
-              dots[j].classList.add("is-active");
-            } else {
-              dots[j].classList.remove("is-active");
-            }
-          }
-        }
-
-        goTo(0);
-
-        for (var d = 0; d < dots.length; d++) {
-          (function (dotIndex) {
-            dots[dotIndex].addEventListener("click", function () {
-              goTo(dotIndex);
-            });
-          })(d);
-        }
-
-        if (window.__neatRotatorTimer) {
-          clearInterval(window.__neatRotatorTimer);
-        }
-        window.__neatRotatorTimer = setInterval(function () {
-          goTo(current + 1);
-        }, 2000);
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startRotator);
-      } else {
-        startRotator();
-      }
-    })();
-  </script>
-
   <header class="site-topbar">
-    <div class="topbar-inner" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;">
+    <div class="topbar-inner">
       <a href="index.html" class="brand-mark brand-logo-link" aria-label="TONI&amp;GUY R.S. Puram Home">
         <img src="images/logo-rspuram.png" alt="TONI&amp;GUY R.S. Puram Hairdressing" class="navbar-logo-img" />
       </a>
-      <div style="display: flex; align-items: center; gap: 10px;">
+      <div class="topbar-actions-group">
         <button type="button" id="tgNavSpinWheelBtn" class="tg-nav-spin-btn">Spin Wheel</button>
         <a href="booking.html" class="topbar-book-btn">Book Now</a>
       </div>
     </div>
   </header>
 
-<!-- Opening Spin Wheel Overlay (60s silent cooldown, phone entry + highest daily offer per number) -->
-<div
-  id="tgOpeningSpinOverlay"
-  class="tg-spin-overlay"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="tgOpeningSpinTitle"
-  hidden
->
-  <div class="tg-spin-modal-card">
-    <button
-      type="button"
-      id="tgCloseSpinOverlayBtn"
-      class="tg-spin-x-btn"
-      aria-label="Close spin wheel and return to normal page"
-      title="Close (×)"
-    >
-      &times;
-    </button>
-
-    <div class="tg-spin-logo-wrap">
-      <img src="images/tg.png" alt="TONI&GUY R.S. Puram" />
-    </div>
-    <p class="tg-spin-eyebrow">TONI&amp;GUY R.S. Puram</p>
-    <h2 id="tgOpeningSpinTitle" class="tg-spin-heading">Spin &amp; Win</h2>
-    <p class="tg-spin-sub">Enter your mobile number to spin and win your best offer of the day.</p>
-
-    <div class="tg-spin-wheel-box">
-      <div class="tg-spin-arrow" aria-hidden="true"></div>
-      <canvas id="tgSpinWheelCanvas" width="320" height="320"></canvas>
-    </div>
-
-    <form id="tgSpinPhoneForm" class="tg-spin-phone-form" novalidate>
-      <input
-        type="tel"
-        id="tgSpinPhoneInput"
-        class="tg-spin-phone-input"
-        placeholder="Enter 10-digit mobile number"
-        aria-label="Enter mobile number"
-        inputmode="numeric"
-        maxlength="15"
-        autocomplete="tel"
-        required
-      />
-      <button type="submit" id="tgSpinNowBtn" class="tg-spin-trigger-btn">
-        Spin Wheel
+  <!-- Opening Spin Wheel Overlay -->
+  <div
+    id="tgOpeningSpinOverlay"
+    class="tg-spin-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tgOpeningSpinTitle"
+    hidden
+  >
+    <div class="tg-spin-modal-card">
+      <button
+        type="button"
+        id="tgCloseSpinOverlayBtn"
+        class="tg-spin-x-btn"
+        aria-label="Close spin wheel and return to normal page"
+        title="Close (×)"
+      >
+        &times;
       </button>
-    </form>
 
-    <p id="tgSpinTimerStatus" class="tg-spin-status-text" aria-live="polite"></p>
+      <div class="tg-spin-logo-wrap">
+        <img src="images/tg.png" alt="TONI&GUY R.S. Puram" />
+      </div>
+      <p class="tg-spin-eyebrow">TONI&amp;GUY R.S. Puram</p>
+      <h2 id="tgOpeningSpinTitle" class="tg-spin-heading">Spin &amp; Win</h2>
+      <p class="tg-spin-sub">Enter your mobile number to spin and win your best offer today.</p>
+
+      <div class="tg-spin-wheel-box">
+        <div class="tg-spin-arrow" aria-hidden="true"></div>
+        <canvas id="tgSpinWheelCanvas" width="460" height="460"></canvas>
+      </div>
+
+      <form id="tgSpinPhoneForm" class="tg-spin-phone-form" novalidate>
+        <input
+          type="tel"
+          id="tgSpinPhoneInput"
+          class="tg-spin-phone-input"
+          placeholder="Enter 10-digit mobile number"
+          aria-label="Enter mobile number"
+          inputmode="numeric"
+          maxlength="15"
+          autocomplete="tel"
+          required
+        />
+        <button type="submit" id="tgSpinNowBtn" class="tg-spin-trigger-btn">
+          Spin Wheel
+        </button>
+      </form>
+
+      <p id="tgSpinTimerStatus" class="tg-spin-status-text" aria-live="polite"></p>
+    </div>
   </div>
-</div>
 
-<style>
-  .tg-nav-spin-btn {
-    background: #ffffff;
-    color: #0b0b0b;
-    border: 1px solid #ffffff;
-    border-radius: 999px;
-    padding: 8px 16px;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    white-space: nowrap;
-    line-height: 1;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    transition: background-color 0.2s ease, transform 0.15s ease;
-  }
+  <script>
+    (function () {
+      const OPEN_AS_OPENING_SCREEN = true;
+      const COOLDOWN_MS = 60 * 1000;
+      const COOLDOWN_KEY = "tg_opening_spin_wheel_last_spun_at";
+      const DAILY_OFFERS_KEY = "tg_rs_puram_daily_won_offers_v1";
 
-  .tg-nav-spin-btn:hover {
-    background: #f0f0f0;
-    transform: translateY(-1px);
-  }
+      const SLICES = [
+        { label: "5% OFF", value: 5 },
+        { label: "10% OFF", value: 10 },
+        { label: "15% OFF", value: 15 },
+        { label: "20% OFF", value: 20 },
+        { label: "25% OFF", value: 25 },
+        { label: "30% OFF", value: 30 },
+        { label: "5% OFF", value: 5 },
+        { label: "10% OFF", value: 10 },
+        { label: "15% OFF", value: 15 },
+        { label: "20% OFF", value: 20 },
+        { label: "25% OFF", value: 25 },
+        { label: "30% OFF", value: 30 }
+      ];
 
-  .tg-spin-overlay[hidden] {
-    display: none;
-  }
+      const navBtn = document.getElementById("tgNavSpinWheelBtn");
+      const overlay = document.getElementById("tgOpeningSpinOverlay");
+      const closeBtn = document.getElementById("tgCloseSpinOverlayBtn");
+      const form = document.getElementById("tgSpinPhoneForm");
+      const phoneInput = document.getElementById("tgSpinPhoneInput");
+      const spinBtn = document.getElementById("tgSpinNowBtn");
+      const statusEl = document.getElementById("tgSpinTimerStatus");
+      const canvas = document.getElementById("tgSpinWheelCanvas");
 
-  .tg-spin-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    background: rgba(8, 8, 10, 0.93);
-    backdrop-filter: blur(5px);
-    box-sizing: border-box;
-  }
+      if (!overlay || !canvas || !form || !phoneInput || !spinBtn) return;
 
-  .tg-spin-modal-card {
-    position: relative;
-    width: 100%;
-    max-width: 420px;
-    background: #121215;
-    border: 1.5px solid rgba(212, 175, 55, 0.55);
-    border-radius: 16px;
-    padding: 26px 22px 24px;
-    text-align: center;
-    color: #ffffff;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-    box-sizing: border-box;
-  }
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const radius = size / 2;
+      const sliceAngle = (Math.PI * 2) / SLICES.length;
 
-  .tg-spin-x-btn {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid #ffffff;
-    background: #1b1b20;
-    color: #ffffff;
-    font-size: 1.35rem;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-  }
+      let currentRotation = 0;
+      let isSpinning = false;
 
-  .tg-spin-x-btn:hover {
-    background: #ffffff;
-    color: #0b0b0b;
-    transform: scale(1.05);
-  }
-
-  .tg-spin-logo-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 6px;
-  }
-
-  .tg-spin-logo-wrap img {
-    height: 44px;
-    width: auto;
-    object-fit: contain;
-  }
-
-  .tg-spin-eyebrow {
-    margin: 0 0 2px;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #d4af37;
-  }
-
-  .tg-spin-heading {
-    margin: 0 0 4px;
-    font-family: "Pacifico", cursive !important;
-    font-size: 1.75rem !important;
-    color: #d4af37 !important;
-  }
-
-  .tg-spin-sub {
-    margin: 0 0 14px;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.82rem;
-    color: #cccccc;
-  }
-
-  .tg-spin-wheel-box {
-    position: relative;
-    width: 260px;
-    height: 260px;
-    max-width: 100%;
-    margin: 0 auto 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .tg-spin-arrow {
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 4;
-    width: 0;
-    height: 0;
-    border-left: 12px solid transparent;
-    border-right: 12px solid transparent;
-    border-top: 22px solid #ffffff;
-    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.7));
-  }
-
-  #tgSpinWheelCanvas {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    border: 3px solid #ffffff;
-    box-sizing: border-box;
-    transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1);
-  }
-
-  .tg-spin-phone-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .tg-spin-phone-input {
-    width: 100%;
-    padding: 11px 14px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    background: #0b0b0e;
-    color: #ffffff;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.88rem;
-    text-align: center;
-    outline: none;
-    box-sizing: border-box;
-  }
-
-  .tg-spin-phone-input::placeholder {
-    color: #9b9892;
-  }
-
-  .tg-spin-phone-input:focus {
-    border-color: #d4af37;
-  }
-
-  .tg-spin-trigger-btn {
-    width: 100%;
-    background: #ffffff;
-    color: #0b0b0b;
-    border: none;
-    border-radius: 999px;
-    padding: 12px 20px;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.84rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.15s ease;
-  }
-
-  .tg-spin-trigger-btn:hover:not(:disabled) {
-    background: #f0f0f0;
-    transform: translateY(-1px);
-  }
-
-  .tg-spin-trigger-btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-
-  .tg-spin-status-text {
-    min-height: 20px;
-    margin: 10px 0 0;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.84rem;
-    color: #f5d687;
-    font-weight: 600;
-  }
-</style>
-
-<script>
-  (function () {
-    const OPEN_AS_OPENING_SCREEN = true;
-    const COOLDOWN_MS = 60 * 1000; // 60 seconds silent cooldown
-    const COOLDOWN_KEY = "tg_opening_spin_wheel_last_spun_at";
-    const DAILY_OFFERS_KEY = "tg_rs_puram_daily_won_offers_v1";
-
-    const SLICES = [
-      { label: "5% OFF", value: 5 },
-      { label: "10% OFF", value: 10 },
-      { label: "15% OFF", value: 15 },
-      { label: "20% OFF", value: 20 },
-      { label: "25% OFF", value: 25 },
-      { label: "30% OFF", value: 30 },
-      { label: "5% OFF", value: 5 },
-      { label: "10% OFF", value: 10 },
-      { label: "15% OFF", value: 15 },
-      { label: "20% OFF", value: 20 },
-      { label: "25% OFF", value: 25 },
-      { label: "30% OFF", value: 30 }
-    ];
-
-    const navBtn = document.getElementById("tgNavSpinWheelBtn");
-    const overlay = document.getElementById("tgOpeningSpinOverlay");
-    const closeBtn = document.getElementById("tgCloseSpinOverlayBtn");
-    const form = document.getElementById("tgSpinPhoneForm");
-    const phoneInput = document.getElementById("tgSpinPhoneInput");
-    const spinBtn = document.getElementById("tgSpinNowBtn");
-    const statusEl = document.getElementById("tgSpinTimerStatus");
-    const canvas = document.getElementById("tgSpinWheelCanvas");
-
-    if (!overlay || !canvas || !form || !phoneInput || !spinBtn) return;
-
-    const ctx = canvas.getContext("2d");
-    const size = canvas.width;
-    const radius = size / 2;
-    const sliceAngle = (Math.PI * 2) / SLICES.length;
-
-    let currentRotation = 0;
-    let isSpinning = false;
-
-    function getTodayKey() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function normalizePhone(raw) {
-      const digits = (raw || "").replace(/\D/g, "");
-      return digits.length > 10 ? digits.slice(-10) : digits;
-    }
-
-    function getDailyOffersMap() {
-      try {
-        return JSON.parse(localStorage.getItem(DAILY_OFFERS_KEY) || "{}");
-      } catch (err) {
-        return {};
-      }
-    }
-
-    function recordDailyOffer(phone, sliceObj) {
-      const today = getTodayKey();
-      const store = getDailyOffersMap();
-      if (!store[today]) store[today] = {};
-      if (!store[today][phone]) {
-        store[today][phone] = {
-          phone,
-          date: today,
-          highestValue: sliceObj.value,
-          highestLabel: sliceObj.label,
-          history: []
-        };
+      function getTodayKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
       }
 
-      const entry = store[today][phone];
-      entry.history.push({
-        label: sliceObj.label,
-        value: sliceObj.value,
-        spunAt: new Date().toISOString()
-      });
-
-      if (sliceObj.value >= (entry.highestValue || 0)) {
-        entry.highestValue = sliceObj.value;
-        entry.highestLabel = sliceObj.label;
+      function normalizePhone(raw) {
+        const digits = (raw || "").replace(/\D/g, "");
+        return digits.length > 10 ? digits.slice(-10) : digits;
       }
 
-      localStorage.setItem(DAILY_OFFERS_KEY, JSON.stringify(store));
-      return entry;
-    }
+      function getDailyOffersMap() {
+        try {
+          return JSON.parse(localStorage.getItem(DAILY_OFFERS_KEY) || "{}");
+        } catch (err) {
+          return {};
+        }
+      }
 
-    function isInSilentCooldown() {
-      const lastSpun = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
-      if (!lastSpun) return false;
-      return Date.now() - lastSpun < COOLDOWN_MS;
-    }
+      function recordDailyOffer(phone, sliceObj) {
+        const today = getTodayKey();
+        const store = getDailyOffersMap();
+        if (!store[today]) store[today] = {};
+        if (!store[today][phone]) {
+          store[today][phone] = {
+            phone,
+            date: today,
+            highestValue: sliceObj.value,
+            highestLabel: sliceObj.label,
+            history: []
+          };
+        }
 
-    function drawWheel() {
-      ctx.clearRect(0, 0, size, size);
+        const entry = store[today][phone];
+        entry.history.push({
+          label: sliceObj.label,
+          value: sliceObj.value,
+          spunAt: new Date().toISOString()
+        });
 
-      SLICES.forEach((slice, index) => {
-        const startAngle = index * sliceAngle - Math.PI / 2;
-        const endAngle = startAngle + sliceAngle;
-        const isEven = index % 2 === 0;
+        if (sliceObj.value >= (entry.highestValue || 0)) {
+          entry.highestValue = sliceObj.value;
+          entry.highestLabel = sliceObj.label;
+        }
+
+        localStorage.setItem(DAILY_OFFERS_KEY, JSON.stringify(store));
+        return entry;
+      }
+
+      function isInSilentCooldown() {
+        const lastSpun = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+        if (!lastSpun) return false;
+        return Date.now() - lastSpun < COOLDOWN_MS;
+      }
+
+      function drawWheel() {
+        ctx.clearRect(0, 0, size, size);
+
+        SLICES.forEach((slice, index) => {
+          const startAngle = index * sliceAngle - Math.PI / 2;
+          const endAngle = startAngle + sliceAngle;
+          const isEven = index % 2 === 0;
+
+          ctx.beginPath();
+          ctx.moveTo(radius, radius);
+          ctx.arc(radius, radius, radius - 2, startAngle, endAngle);
+          ctx.closePath();
+          ctx.fillStyle = isEven ? "#111111" : "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = isEven ? "#ffffff" : "#111111";
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(radius, radius);
+          ctx.rotate(startAngle + sliceAngle / 2);
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = isEven ? "#ffffff" : "#111111";
+          ctx.font = '700 18px "Montserrat", sans-serif';
+          ctx.fillText(slice.label, radius - 22, 0);
+          ctx.restore();
+        });
 
         ctx.beginPath();
-        ctx.moveTo(radius, radius);
-        ctx.arc(radius, radius, radius - 2, startAngle, endAngle);
-        ctx.closePath();
-        ctx.fillStyle = isEven ? "#111111" : "#ffffff";
+        ctx.arc(radius, radius, 30, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
         ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = isEven ? "#ffffff" : "#111111";
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#111111";
         ctx.stroke();
 
-        ctx.save();
-        ctx.translate(radius, radius);
-        ctx.rotate(startAngle + sliceAngle / 2);
-        ctx.textAlign = "right";
+        ctx.fillStyle = "#111111";
+        ctx.font = '700 14px "Montserrat", sans-serif';
+        ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = isEven ? "#ffffff" : "#111111";
-        ctx.font = '700 12px "Montserrat", sans-serif';
-        ctx.fillText(slice.label, radius - 14, 0);
-        ctx.restore();
+        ctx.fillText("T&G", radius, radius);
+      }
+
+      function openSpinWheel() {
+        overlay.hidden = false;
+        document.body.style.overflow = "hidden";
+        statusEl.textContent = "";
+      }
+
+      function closeSpinWheel() {
+        overlay.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (isSpinning) return;
+
+        const phone = normalizePhone(phoneInput.value);
+        if (phone.length < 10) {
+          statusEl.textContent = "Please enter a valid 10-digit mobile number.";
+          return;
+        }
+
+        if (isInSilentCooldown()) {
+          statusEl.textContent = "Please try again shortly.";
+          return;
+        }
+
+        isSpinning = true;
+        spinBtn.disabled = true;
+        phoneInput.disabled = true;
+        localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+
+        const sliceDeg = 360 / SLICES.length;
+        const winningIndex = Math.floor(Math.random() * SLICES.length);
+        const centerDeg = winningIndex * sliceDeg + sliceDeg / 2;
+        const normalized = ((currentRotation % 360) + 360) % 360;
+        const targetMod = (360 - centerDeg + 360) % 360;
+        let delta = targetMod - normalized;
+        if (delta < 0) delta += 360;
+
+        currentRotation += 360 * 5 + delta;
+        statusEl.textContent = "Spinning...";
+        canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+        setTimeout(() => {
+          isSpinning = false;
+          spinBtn.disabled = false;
+          phoneInput.disabled = false;
+
+          const wonSlice = SLICES[winningIndex];
+          const dailyRecord = recordDailyOffer(phone, wonSlice);
+          statusEl.textContent = `You won ${wonSlice.label}. Highest today for you: ${dailyRecord.highestLabel}.`;
+        }, 4250);
       });
 
-      ctx.beginPath();
-      ctx.arc(radius, radius, 20, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#111111";
-      ctx.stroke();
-
-      ctx.fillStyle = "#111111";
-      ctx.font = '700 10px "Montserrat", sans-serif';
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("T&G", radius, radius);
-    }
-
-    function openSpinWheel() {
-      overlay.hidden = false;
-      document.body.style.overflow = "hidden";
-      statusEl.textContent = "";
-    }
-
-    function closeSpinWheel() {
-      overlay.hidden = true;
-      document.body.style.overflow = "";
-    }
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (isSpinning) return;
-
-      const phone = normalizePhone(phoneInput.value);
-      if (phone.length < 10) {
-        statusEl.textContent = "Please enter a valid 10-digit mobile number.";
-        return;
+      if (navBtn) {
+        navBtn.addEventListener("click", openSpinWheel);
       }
 
-      if (isInSilentCooldown()) {
-        statusEl.textContent = "Please try again shortly.";
-        return;
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeSpinWheel);
       }
 
-      isSpinning = true;
-      spinBtn.disabled = true;
-      phoneInput.disabled = true;
-      localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(drawWheel);
+      }
+      drawWheel();
 
-      const sliceDeg = 360 / SLICES.length;
-      const winningIndex = Math.floor(Math.random() * SLICES.length);
-      const centerDeg = winningIndex * sliceDeg + sliceDeg / 2;
-      const normalized = ((currentRotation % 360) + 360) % 360;
-      const targetMod = (360 - centerDeg + 360) % 360;
-      let delta = targetMod - normalized;
-      if (delta < 0) delta += 360;
-
-      currentRotation += 360 * 5 + delta;
-      statusEl.textContent = "Spinning...";
-      canvas.style.transform = `rotate(${currentRotation}deg)`;
-
-      setTimeout(() => {
-        isSpinning = false;
-        spinBtn.disabled = false;
-        phoneInput.disabled = false;
-
-        const wonSlice = SLICES[winningIndex];
-        const dailyRecord = recordDailyOffer(phone, wonSlice);
-        statusEl.textContent = `You won ${wonSlice.label}. Highest today for you: ${dailyRecord.highestLabel}.`;
-      }, 4250);
-    });
-
-    if (navBtn) {
-      navBtn.addEventListener("click", openSpinWheel);
-    }
-
-    if (closeBtn) {
-      closeBtn.addEventListener("click", closeSpinWheel);
-    }
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(drawWheel);
-    }
-    drawWheel();
-
-    if (OPEN_AS_OPENING_SCREEN) {
-      openSpinWheel();
-    }
-  })();
-</script>
-
-  <!-- Add this inside your <head> if not already present -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Pacifico&display=swap"
-    rel="stylesheet"
-  />
+      if (OPEN_AS_OPENING_SCREEN) {
+        openSpinWheel();
+      }
+    })();
+  </script>
 
   <section class="neat-rotator-section tg-train-with-smoke" aria-label="Salon Highlights Train">
     <div class="strip-train-stage">
       <div class="strip-rail-line"></div>
       <div class="strip-train-loop">
-        <!-- First Train Set -->
         <div class="train-set">
-          <!-- 5 smoke puffs streaming forward above this train's coaches -->
           <div class="tg-coach-smoke-lane" aria-hidden="true">
             <span class="tg-smoke-puff tg-smoke-puff--1">
               <span class="tg-smoke-cloud"></span>
@@ -1299,21 +1210,14 @@
           </div>
 
           <div class="train-car">RS PURAM TONI &amp; GUY</div>
-
           <div class="train-car">13 YEARS OF EXCELLENCE</div>
-
           <div class="train-car train-car-accent">SINCE 2013</div>
-
           <div class="train-car">SOUTH INDIA'S 1ST FRANCHISE</div>
-
           <div class="train-car train-car-reviews">1K+ REVIEWS</div>
-
           <div class="train-car">60,000+ HAPPY CUSTOMERS</div>
-
           <div class="train-car train-car-accent">TONI &amp; GUY</div>
         </div>
 
-        <!-- Duplicate Train Set for Seamless Infinite Loop -->
         <div class="train-set" aria-hidden="true">
           <div class="tg-coach-smoke-lane" aria-hidden="true">
             <span class="tg-smoke-puff tg-smoke-puff--1">
@@ -1348,229 +1252,19 @@
           </div>
 
           <div class="train-car">RS PURAM TONI &amp; GUY</div>
-
           <div class="train-car">13 YEARS OF EXCELLENCE</div>
-
           <div class="train-car train-car-accent">SINCE 2013</div>
-
           <div class="train-car">SOUTH INDIA'S 1ST FRANCHISE</div>
-
           <div class="train-car train-car-reviews">1K+ REVIEWS</div>
-
           <div class="train-car">60,000+ HAPPY CUSTOMERS</div>
-
           <div class="train-car train-car-accent">TONI &amp; GUY</div>
         </div>
       </div>
     </div>
   </section>
 
-  <style>
-    section.neat-rotator-section.tg-train-with-smoke,
-    .tg-train-with-smoke .strip-train-stage,
-    .tg-train-with-smoke .strip-train-loop {
-      overflow-x: visible !important;
-      overflow-y: visible !important;
-    }
-
-    /* Keep each train set's smoke bounded to its own train length so gaps between trains also have smoke gaps */
-    .tg-train-with-smoke .train-set {
-      position: relative;
-      display: flex;
-      align-items: center;
-      overflow-x: clip !important;
-      overflow-y: visible !important;
-    }
-
-    .tg-train-with-smoke .strip-train-stage {
-      position: relative;
-      padding-top: 76px;
-    }
-
-    .tg-train-with-smoke .train-engine,
-    .tg-train-with-smoke .train-engine-badge {
-      position: relative;
-      z-index: 6;
-      white-space: nowrap;
-    }
-
-    /* Compact steamer stack on top of the train engine */
-    .tg-train-with-smoke .tg-engine-steamer {
-      position: absolute;
-      left: 50%;
-      top: -14px;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-      z-index: 7;
-    }
-
-    .tg-train-with-smoke .tg-steamer-cap {
-      width: 14px;
-      height: 4px;
-      border-radius: 2px 2px 0 0;
-      background: linear-gradient(135deg, #e5c682, #c59e50);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-    }
-
-    .tg-train-with-smoke .tg-steamer-pipe {
-      width: 9px;
-      height: 11px;
-      border-radius: 1px 1px 2px 2px;
-      background: linear-gradient(180deg, #d6b36a 0%, #8e6d2c 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-top: none;
-    }
-
-    .tg-train-with-smoke .tg-coach-smoke-lane {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 100%;
-      height: 68px;
-      pointer-events: none;
-      z-index: 25;
-    }
-
-    .tg-train-with-smoke .tg-smoke-puff {
-      position: absolute;
-      top: 6px;
-      left: 56px;
-      display: inline-flex !important;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      visibility: visible !important;
-      transform: translate3d(0px, 8px, 0) scale(0.55);
-      animation: tgSmokeForwardOverCoaches 7s linear infinite !important;
-    }
-
-    .tg-train-with-smoke .tg-smoke-cloud {
-      position: absolute;
-      width: 156px;
-      height: 46px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 22% 55%, rgba(255, 255, 255, 0.88) 0%, rgba(215, 215, 215, 0.45) 45%, transparent 72%),
-        radial-gradient(circle at 52% 38%, rgba(255, 255, 255, 0.95) 0%, rgba(225, 225, 225, 0.5) 48%, transparent 74%),
-        radial-gradient(circle at 80% 58%, rgba(240, 240, 240, 0.85) 0%, rgba(195, 195, 195, 0.4) 46%, transparent 72%);
-      filter: blur(7px);
-      z-index: 1;
-    }
-
-    .tg-train-with-smoke .tg-smoke-cloud::before,
-    .tg-train-with-smoke .tg-smoke-cloud::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(8px);
-    }
-
-    .tg-train-with-smoke .tg-smoke-cloud::before {
-      width: 68px;
-      height: 40px;
-      left: 14px;
-      top: -12px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.82) 0%, transparent 72%);
-    }
-
-    .tg-train-with-smoke .tg-smoke-cloud::after {
-      width: 76px;
-      height: 42px;
-      right: 12px;
-      top: -10px;
-      background: radial-gradient(circle, rgba(245, 245, 245, 0.78) 0%, transparent 72%);
-    }
-
-    .tg-train-with-smoke .tg-smoke-label {
-      position: relative;
-      z-index: 2;
-      white-space: nowrap;
-      padding: 3px 12px;
-      font-family: "Montserrat", sans-serif;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #111111;
-      text-shadow:
-        0 0 8px rgba(255, 255, 255, 0.96),
-        0 0 14px rgba(255, 255, 255, 0.85);
-    }
-
-    /* 5 staggered puffs over a 7s loop (1.4s spacing) */
-    .tg-train-with-smoke .tg-smoke-puff--1 { animation-delay: 0s !important; }
-    .tg-train-with-smoke .tg-smoke-puff--2 { animation-delay: -5.6s !important; }
-    .tg-train-with-smoke .tg-smoke-puff--3 { animation-delay: -4.2s !important; }
-    .tg-train-with-smoke .tg-smoke-puff--4 { animation-delay: -2.8s !important; }
-    .tg-train-with-smoke .tg-smoke-puff--5 { animation-delay: -1.4s !important; }
-
-    @keyframes tgSmokeForwardOverCoaches {
-      0% {
-        opacity: 0;
-        transform: translate3d(0px, 12px, 0) scale(0.55);
-        filter: blur(2px);
-      }
-      12% {
-        opacity: 0.94;
-        transform: translate3d(95px, -6px, 0) scale(0.88);
-        filter: blur(0.6px);
-      }
-      55% {
-        opacity: 0.84;
-        transform: translate3d(410px, -14px, 0) scale(1.02);
-        filter: blur(1px);
-      }
-      85% {
-        opacity: 0.35;
-        transform: translate3d(620px, -10px, 0) scale(1.14);
-        filter: blur(2px);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(780px, -4px, 0) scale(1.24);
-        filter: blur(3.5px);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .tg-train-with-smoke .strip-train-stage {
-        padding-top: 66px;
-      }
-
-      .tg-train-with-smoke .tg-engine-steamer {
-        top: -12px;
-      }
-
-      .tg-train-with-smoke .tg-steamer-cap {
-        width: 12px;
-        height: 3px;
-      }
-
-      .tg-train-with-smoke .tg-steamer-pipe {
-        width: 8px;
-        height: 9px;
-      }
-
-      .tg-train-with-smoke .tg-smoke-puff {
-        left: 38px;
-      }
-
-      .tg-train-with-smoke .tg-smoke-cloud {
-        width: 128px;
-        height: 40px;
-      }
-
-      .tg-train-with-smoke .tg-smoke-label {
-        font-size: 0.54rem;
-      }
-    }
-  </style>
-
   <section class="hero-slider" id="top" aria-label="Salon Showcase">
     <div class="slides-track">
-      <!-- Slide 1 -->
       <div class="slide active">
         <img src="images/slide2.png" alt="TONI&amp;GUY R.S. Puram Coimbatore salon interior" class="slide-img" />
         <div class="slide-overlay"></div>
@@ -1583,7 +1277,6 @@
         </div>
       </div>
 
-      <!-- Slide 2 -->
       <div class="slide">
         <img src="images/slide2.png" alt="TONI&amp;GUY R.S. Puram styling stations and mirrors" class="slide-img" />
         <div class="slide-overlay"></div>
@@ -1632,11 +1325,10 @@
         </button>
       </div>
 
-      <!-- Hair Services -->
       <div id="cat-hair" class="category-panel">
         <div class="panel-header-row">
           <h3>Hair Services</h3>
-          <button type="button" class="back-to-cats-btn" onclick="resetCategoriesView()">All Categories</button>
+          <button type="button" class="back-to-cats-btn" onclick="resetCategoriesView()"><span class="silver-text">All Categories</span></button>
         </div>
         <ul class="service-tags">
           <li>Haircut</li>
@@ -1664,11 +1356,10 @@
         </ul>
       </div>
 
-      <!-- Skin Services -->
       <div id="cat-skin" class="category-panel">
         <div class="panel-header-row">
           <h3>Skin Services</h3>
-          <button type="button" class="back-to-cats-btn" onclick="resetCategoriesView()">All Categories</button>
+          <button type="button" class="back-to-cats-btn" onclick="resetCategoriesView()"><span class="silver-text">All Categories</span></button>
         </div>
         <ul class="service-tags">
           <li>Facials</li>
@@ -1684,11 +1375,10 @@
         </ul>
       </div>
 
-      <!-- Make Up Services -->
       <div id="cat-makeup" class="category-panel">
         <div class="panel-header-row">
           <h3>Make Up Services</h3>
-          <button type="button" class="back-to-cats-btn" onclick="resetCategoriesView()">All Categories</button>
+          <button type="button" class="back-to-cats-btn" onclick="resetCategoriesView()"><span class="silver-text">All Categories</span></button>
         </div>
         <ul class="service-tags">
           <li>Make-up</li>
@@ -1701,11 +1391,10 @@
         </ul>
       </div>
 
-      <!-- Chemical Treatments -->
       <div id="cat-chemical" class="category-panel">
         <div class="panel-header-row">
           <h3>Chemical Treatments</h3>
-          <button type="button" class="back-to-cats-btn" onclick="resetCategoriesView()">All Categories</button>
+          <button type="button" class="back-to-cats-btn" onclick="resetCategoriesView()"><span class="silver-text">All Categories</span></button>
         </div>
         <ul class="service-tags">
           <li>Hair Colour</li>
@@ -1729,7 +1418,7 @@
       <h2>Client Reviews</h2>
       <p>Rated 4.5 stars across 1k+ Google reviews from clients across R.S. Puram and Coimbatore.</p>
 
-      <section id="repu-reviews-carousel-light" style="max-width: 1140px; margin: 32px auto; padding: 24px; background: #faf8f5; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);">
+      <section id="repu-reviews-carousel-light" style="max-width: 1140px; margin: 32px auto; padding: clamp(14px, 3vw, 24px); background: #faf8f5; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);">
         <div data-repu-inline="082290774c0ef3fc"></div>
       </section>
       <script src="https://business.repu.ai/widget/reviews.js" async></script>
@@ -1790,118 +1479,11 @@
                 </div>
 
                 <p class="tg-map-address">
-                  1415-A, Lawley Road Junction Thadagam Road,, R.S. Puram, Coimbatore, Tamil Nadu 641002, India
+                  1415-A, Lawley Road Junction Thadagam Road, R.S. Puram, Coimbatore, Tamil Nadu 641002, India
                 </p>
               </div>
             </div>
           </div>
-
-          <style>
-            .tg-location-cta-wrap {
-              display: flex;
-              flex-direction: column;
-              align-items: flex-start;
-              gap: 14px;
-              width: 100%;
-              max-width: 720px;
-            }
-
-            .tg-directions-btn {
-              display: inline-block;
-              padding: 11px 20px;
-              border: 1.5px solid #ffffff;
-              border-radius: 8px;
-              background: #ffffff;
-              color: #000000;
-              font-family: "Montserrat", sans-serif;
-              font-size: 0.92rem;
-              font-weight: 700;
-              text-decoration: none;
-              transition: background 0.2s ease, color 0.2s ease;
-            }
-
-            .tg-directions-btn:hover {
-              background: transparent;
-              color: #ffffff;
-            }
-
-            .tg-map-card {
-              width: 100%;
-              background: #ffffff;
-              color: #202124;
-              border-radius: 8px;
-              box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-              overflow: hidden;
-              font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-              box-sizing: border-box;
-            }
-
-            .tg-map-header {
-              width: 100%;
-              padding: 14px 18px;
-              background: #ffffff;
-              color: #202124;
-              border: none;
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              cursor: pointer;
-              text-align: left;
-            }
-
-            .tg-map-heading {
-              font-size: 1rem;
-              font-weight: 500;
-              color: #202124;
-            }
-
-            .tg-map-chevron {
-              font-size: 1.1rem;
-              line-height: 1;
-              color: #5f6368;
-              transition: transform 0.2s ease;
-            }
-
-            .tg-map-header[aria-expanded="false"] .tg-map-chevron {
-              transform: rotate(180deg);
-            }
-
-            .tg-map-collapsible[hidden] {
-              display: none;
-            }
-
-            .tg-map-frame-wrap {
-              width: 100%;
-              height: 285px;
-              background: #eaeaea;
-            }
-
-            .tg-map-iframe {
-              width: 100%;
-              height: 100%;
-              border: 0;
-              display: block;
-            }
-
-            .tg-map-address {
-              margin: 0;
-              padding: 12px 16px 14px;
-              font-size: 0.88rem;
-              line-height: 1.45;
-              color: #3c4043;
-              background: #ffffff;
-            }
-
-            @media (max-width: 520px) {
-              .tg-map-frame-wrap {
-                height: 230px;
-              }
-
-              .tg-map-address {
-                font-size: 0.82rem;
-              }
-            }
-          </style>
 
           <script>
             (function () {
