@@ -770,418 +770,486 @@
     </div>
   </header>
 
-  <!-- Opening Spin Wheel Overlay (30s cooldown, closes back to page on "×") -->
-  <div
-    id="tgOpeningSpinOverlay"
-    class="tg-spin-overlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="tgOpeningSpinTitle"
-    hidden
-  >
-    <div class="tg-spin-modal-card">
-      <button
-        type="button"
-        id="tgCloseSpinOverlayBtn"
-        class="tg-spin-x-btn"
-        aria-label="Close spin wheel and return to normal page"
-        title="Close (×)"
-      >
-        &times;
-      </button>
+<!-- Opening Spin Wheel Overlay (60s silent cooldown, phone entry + highest daily offer per number) -->
+<div
+  id="tgOpeningSpinOverlay"
+  class="tg-spin-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="tgOpeningSpinTitle"
+  hidden
+>
+  <div class="tg-spin-modal-card">
+    <button
+      type="button"
+      id="tgCloseSpinOverlayBtn"
+      class="tg-spin-x-btn"
+      aria-label="Close spin wheel and return to normal page"
+      title="Close (×)"
+    >
+      &times;
+    </button>
 
-      <div class="tg-spin-logo-wrap">
-        <img src="images/tg.png" alt="TONI&GUY R.S. Puram" />
-      </div>
-      <p class="tg-spin-eyebrow">TONI&amp;GUY R.S. Puram</p>
-      <h2 id="tgOpeningSpinTitle" class="tg-spin-heading">Spin &amp; Win</h2>
-      <p class="tg-spin-sub">One spin allowed every 30 seconds.</p>
+    <div class="tg-spin-logo-wrap">
+      <img src="images/tg.png" alt="TONI&GUY R.S. Puram" />
+    </div>
+    <p class="tg-spin-eyebrow">TONI&amp;GUY R.S. Puram</p>
+    <h2 id="tgOpeningSpinTitle" class="tg-spin-heading">Spin &amp; Win</h2>
+    <p class="tg-spin-sub">Enter your mobile number to spin and win your best offer of the day.</p>
 
-      <div class="tg-spin-wheel-box">
-        <div class="tg-spin-arrow" aria-hidden="true"></div>
-        <canvas id="tgSpinWheelCanvas" width="320" height="320"></canvas>
-      </div>
+    <div class="tg-spin-wheel-box">
+      <div class="tg-spin-arrow" aria-hidden="true"></div>
+      <canvas id="tgSpinWheelCanvas" width="320" height="320"></canvas>
+    </div>
 
-      <button type="button" id="tgSpinNowBtn" class="tg-spin-trigger-btn">
+    <form id="tgSpinPhoneForm" class="tg-spin-phone-form" novalidate>
+      <input
+        type="tel"
+        id="tgSpinPhoneInput"
+        class="tg-spin-phone-input"
+        placeholder="Enter 10-digit mobile number"
+        aria-label="Enter mobile number"
+        inputmode="numeric"
+        maxlength="15"
+        autocomplete="tel"
+        required
+      />
+      <button type="submit" id="tgSpinNowBtn" class="tg-spin-trigger-btn">
         Spin Wheel
       </button>
+    </form>
 
-      <p id="tgSpinTimerStatus" class="tg-spin-status-text" aria-live="polite"></p>
-    </div>
+    <p id="tgSpinTimerStatus" class="tg-spin-status-text" aria-live="polite"></p>
   </div>
+</div>
 
-  <style>
-    .tg-nav-spin-btn {
-      background: #ffffff;
-      color: #0b0b0b;
-      border: 1px solid #ffffff;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-family: "Montserrat", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      white-space: nowrap;
-      line-height: 1;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      transition: background-color 0.2s ease, transform 0.15s ease;
+<style>
+  .tg-nav-spin-btn {
+    background: #ffffff;
+    color: #0b0b0b;
+    border: 1px solid #ffffff;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .tg-nav-spin-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+  }
+
+  .tg-spin-overlay[hidden] {
+    display: none;
+  }
+
+  .tg-spin-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(8, 8, 10, 0.93);
+    backdrop-filter: blur(5px);
+    box-sizing: border-box;
+  }
+
+  .tg-spin-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: #121215;
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    border-radius: 16px;
+    padding: 26px 22px 24px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    box-sizing: border-box;
+  }
+
+  .tg-spin-x-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+    background: #1b1b20;
+    color: #ffffff;
+    font-size: 1.35rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+
+  .tg-spin-x-btn:hover {
+    background: #ffffff;
+    color: #0b0b0b;
+    transform: scale(1.05);
+  }
+
+  .tg-spin-logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+
+  .tg-spin-logo-wrap img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .tg-spin-eyebrow {
+    margin: 0 0 2px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #d4af37;
+  }
+
+  .tg-spin-heading {
+    margin: 0 0 4px;
+    font-family: "Pacifico", cursive !important;
+    font-size: 1.75rem !important;
+    color: #d4af37 !important;
+  }
+
+  .tg-spin-sub {
+    margin: 0 0 14px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.82rem;
+    color: #cccccc;
+  }
+
+  .tg-spin-wheel-box {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    max-width: 100%;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tg-spin-arrow {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 22px solid #ffffff;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.7));
+  }
+
+  #tgSpinWheelCanvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-sizing: border-box;
+    transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1);
+  }
+
+  .tg-spin-phone-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tg-spin-phone-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background: #0b0b0e;
+    color: #ffffff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.88rem;
+    text-align: center;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .tg-spin-phone-input::placeholder {
+    color: #9b9892;
+  }
+
+  .tg-spin-phone-input:focus {
+    border-color: #d4af37;
+  }
+
+  .tg-spin-trigger-btn {
+    width: 100%;
+    background: #ffffff;
+    color: #0b0b0b;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+  }
+
+  .tg-spin-trigger-btn:hover:not(:disabled) {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+  }
+
+  .tg-spin-trigger-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .tg-spin-status-text {
+    min-height: 20px;
+    margin: 10px 0 0;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.84rem;
+    color: #f5d687;
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  (function () {
+    const OPEN_AS_OPENING_SCREEN = true;
+    const COOLDOWN_MS = 60 * 1000; // 60 seconds silent cooldown
+    const COOLDOWN_KEY = "tg_opening_spin_wheel_last_spun_at";
+    const DAILY_OFFERS_KEY = "tg_rs_puram_daily_won_offers_v1";
+
+    const SLICES = [
+      { label: "5% OFF", value: 5 },
+      { label: "10% OFF", value: 10 },
+      { label: "15% OFF", value: 15 },
+      { label: "20% OFF", value: 20 },
+      { label: "25% OFF", value: 25 },
+      { label: "30% OFF", value: 30 },
+      { label: "5% OFF", value: 5 },
+      { label: "10% OFF", value: 10 },
+      { label: "15% OFF", value: 15 },
+      { label: "20% OFF", value: 20 },
+      { label: "25% OFF", value: 25 },
+      { label: "30% OFF", value: 30 }
+    ];
+
+    const navBtn = document.getElementById("tgNavSpinWheelBtn");
+    const overlay = document.getElementById("tgOpeningSpinOverlay");
+    const closeBtn = document.getElementById("tgCloseSpinOverlayBtn");
+    const form = document.getElementById("tgSpinPhoneForm");
+    const phoneInput = document.getElementById("tgSpinPhoneInput");
+    const spinBtn = document.getElementById("tgSpinNowBtn");
+    const statusEl = document.getElementById("tgSpinTimerStatus");
+    const canvas = document.getElementById("tgSpinWheelCanvas");
+
+    if (!overlay || !canvas || !form || !phoneInput || !spinBtn) return;
+
+    const ctx = canvas.getContext("2d");
+    const size = canvas.width;
+    const radius = size / 2;
+    const sliceAngle = (Math.PI * 2) / SLICES.length;
+
+    let currentRotation = 0;
+    let isSpinning = false;
+
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    .tg-nav-spin-btn:hover {
-      background: #f0f0f0;
-      transform: translateY(-1px);
+    function normalizePhone(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      return digits.length > 10 ? digits.slice(-10) : digits;
     }
 
-    .tg-spin-overlay[hidden] {
-      display: none;
+    function getDailyOffersMap() {
+      try {
+        return JSON.parse(localStorage.getItem(DAILY_OFFERS_KEY) || "{}");
+      } catch (err) {
+        return {};
+      }
     }
 
-    .tg-spin-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 999999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: rgba(8, 8, 10, 0.93);
-      backdrop-filter: blur(5px);
-      box-sizing: border-box;
-    }
-
-    .tg-spin-modal-card {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      background: #121215;
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: 16px;
-      padding: 26px 22px 24px;
-      text-align: center;
-      color: #ffffff;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      box-sizing: border-box;
-    }
-
-    .tg-spin-x-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1.5px solid #ffffff;
-      background: #1b1b20;
-      color: #ffffff;
-      font-size: 1.35rem;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    }
-
-    .tg-spin-x-btn:hover {
-      background: #ffffff;
-      color: #0b0b0b;
-      transform: scale(1.05);
-    }
-
-    .tg-spin-logo-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 6px;
-    }
-
-    .tg-spin-logo-wrap img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .tg-spin-eyebrow {
-      margin: 0 0 2px;
-      font-family: "Montserrat", sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #d4af37;
-    }
-
-    .tg-spin-heading {
-      margin: 0 0 4px;
-      font-family: "Pacifico", cursive !important;
-      font-size: 1.75rem !important;
-      color: #d4af37 !important;
-    }
-
-    .tg-spin-sub {
-      margin: 0 0 16px;
-      font-family: "Montserrat", sans-serif;
-      font-size: 0.84rem;
-      color: #cccccc;
-    }
-
-    .tg-spin-wheel-box {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      max-width: 100%;
-      margin: 0 auto 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tg-spin-arrow {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      width: 0;
-      height: 0;
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 22px solid #ffffff;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.7));
-    }
-
-    #tgSpinWheelCanvas {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 3px solid #ffffff;
-      box-sizing: border-box;
-      transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1);
-    }
-
-    .tg-spin-trigger-btn {
-      width: 100%;
-      background: #ffffff;
-      color: #0b0b0b;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 20px;
-      font-family: "Montserrat", sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.15s ease;
-    }
-
-    .tg-spin-trigger-btn:hover:not(:disabled) {
-      background: #f0f0f0;
-      transform: translateY(-1px);
-    }
-
-    .tg-spin-trigger-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .tg-spin-status-text {
-      min-height: 20px;
-      margin: 10px 0 0;
-      font-family: "Montserrat", sans-serif;
-      font-size: 0.86rem;
-      color: #f5d687;
-      font-weight: 600;
-    }
-  </style>
-
-  <script>
-    (function () {
-      const OPEN_AS_OPENING_SCREEN = true;
-      const COOLDOWN_MS = 30 * 1000; // Once every 30 seconds
-      const STORAGE_KEY = "tg_opening_spin_wheel_last_spun_at";
-
-      const SLICES = [
-        "5% OFF",
-        "10% OFF",
-        "15% OFF",
-        "20% OFF",
-        "25% OFF",
-        "30% OFF",
-        "5% OFF",
-        "10% OFF",
-        "15% OFF",
-        "20% OFF",
-        "25% OFF",
-        "30% OFF"
-      ];
-
-      const navBtn = document.getElementById("tgNavSpinWheelBtn");
-      const overlay = document.getElementById("tgOpeningSpinOverlay");
-      const closeBtn = document.getElementById("tgCloseSpinOverlayBtn");
-      const spinBtn = document.getElementById("tgSpinNowBtn");
-      const statusEl = document.getElementById("tgSpinTimerStatus");
-      const canvas = document.getElementById("tgSpinWheelCanvas");
-
-      if (!overlay || !canvas || !spinBtn) return;
-
-      const ctx = canvas.getContext("2d");
-      const size = canvas.width;
-      const radius = size / 2;
-      const sliceAngle = (Math.PI * 2) / SLICES.length;
-
-      let currentRotation = 0;
-      let isSpinning = false;
-      let countdownTimer = null;
-
-      function drawWheel() {
-        ctx.clearRect(0, 0, size, size);
-
-        SLICES.forEach((label, index) => {
-          const startAngle = index * sliceAngle - Math.PI / 2;
-          const endAngle = startAngle + sliceAngle;
-          const isEven = index % 2 === 0;
-
-          ctx.beginPath();
-          ctx.moveTo(radius, radius);
-          ctx.arc(radius, radius, radius - 2, startAngle, endAngle);
-          ctx.closePath();
-          ctx.fillStyle = isEven ? "#111111" : "#ffffff";
-          ctx.fill();
-          ctx.lineWidth = 1.5;
-          ctx.strokeStyle = isEven ? "#ffffff" : "#111111";
-          ctx.stroke();
-
-          ctx.save();
-          ctx.translate(radius, radius);
-          ctx.rotate(startAngle + sliceAngle / 2);
-          ctx.textAlign = "right";
-          ctx.textBaseline = "middle";
-          ctx.fillStyle = isEven ? "#ffffff" : "#111111";
-          ctx.font = '700 12px "Montserrat", sans-serif';
-          ctx.fillText(label, radius - 14, 0);
-          ctx.restore();
-        });
-
-        ctx.beginPath();
-        ctx.arc(radius, radius, 20, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = "#111111";
-        ctx.stroke();
-
-        ctx.fillStyle = "#111111";
-        ctx.font = '700 10px "Montserrat", sans-serif';
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("T&G", radius, radius);
+    function recordDailyOffer(phone, sliceObj) {
+      const today = getTodayKey();
+      const store = getDailyOffersMap();
+      if (!store[today]) store[today] = {};
+      if (!store[today][phone]) {
+        store[today][phone] = {
+          phone,
+          date: today,
+          highestValue: sliceObj.value,
+          highestLabel: sliceObj.label,
+          history: []
+        };
       }
 
-      function getRemainingCooldownMs() {
-        const lastSpun = Number(localStorage.getItem(STORAGE_KEY) || 0);
-        if (!lastSpun) return 0;
-        const elapsed = Date.now() - lastSpun;
-        return Math.max(0, COOLDOWN_MS - elapsed);
-      }
-
-      function formatCountdown(ms) {
-        const totalSecs = Math.ceil(ms / 1000);
-        const mins = String(Math.floor(totalSecs / 60)).padStart(2, "0");
-        const secs = String(totalSecs % 60).padStart(2, "0");
-        return `${mins}:${secs}`;
-      }
-
-      function syncUI() {
-        if (isSpinning) {
-          spinBtn.disabled = true;
-          return;
-        }
-
-        const remaining = getRemainingCooldownMs();
-        if (remaining > 0) {
-          spinBtn.disabled = true;
-          statusEl.textContent = `Spin once every 30s — next spin in ${formatCountdown(remaining)}.`;
-        } else {
-          spinBtn.disabled = false;
-          if (!statusEl.dataset.won) {
-            statusEl.textContent = "Ready! Tap Spin Wheel.";
-          }
-        }
-      }
-
-      function startTicker() {
-        clearInterval(countdownTimer);
-        syncUI();
-        countdownTimer = setInterval(() => {
-          const remaining = getRemainingCooldownMs();
-          syncUI();
-          if (remaining <= 0 && !isSpinning) {
-            clearInterval(countdownTimer);
-          }
-        }, 250);
-      }
-
-      function openSpinWheel() {
-        overlay.hidden = false;
-        document.body.style.overflow = "hidden";
-        delete statusEl.dataset.won;
-        startTicker();
-      }
-
-      function closeSpinWheel() {
-        overlay.hidden = true;
-        document.body.style.overflow = "";
-        clearInterval(countdownTimer);
-      }
-
-      spinBtn.addEventListener("click", () => {
-        if (isSpinning || getRemainingCooldownMs() > 0) return;
-
-        isSpinning = true;
-        delete statusEl.dataset.won;
-        spinBtn.disabled = true;
-        localStorage.setItem(STORAGE_KEY, String(Date.now()));
-
-        const sliceDeg = 360 / SLICES.length;
-        const winningIndex = Math.floor(Math.random() * SLICES.length);
-        const centerDeg = winningIndex * sliceDeg + sliceDeg / 2;
-        const normalized = ((currentRotation % 360) + 360) % 360;
-        const targetMod = (360 - centerDeg + 360) % 360;
-        let delta = targetMod - normalized;
-        if (delta < 0) delta += 360;
-
-        currentRotation += 360 * 5 + delta;
-        statusEl.textContent = "Spinning...";
-        canvas.style.transform = `rotate(${currentRotation}deg)`;
-
-        setTimeout(() => {
-          isSpinning = false;
-          const prize = SLICES[winningIndex];
-          statusEl.dataset.won = "1";
-          statusEl.textContent = `You won ${prize}! Next spin in 00:30.`;
-          startTicker();
-        }, 4250);
+      const entry = store[today][phone];
+      entry.history.push({
+        label: sliceObj.label,
+        value: sliceObj.value,
+        spunAt: new Date().toISOString()
       });
 
-      if (navBtn) {
-        navBtn.addEventListener("click", openSpinWheel);
+      if (sliceObj.value >= (entry.highestValue || 0)) {
+        entry.highestValue = sliceObj.value;
+        entry.highestLabel = sliceObj.label;
       }
 
-      if (closeBtn) {
-        closeBtn.addEventListener("click", closeSpinWheel);
+      localStorage.setItem(DAILY_OFFERS_KEY, JSON.stringify(store));
+      return entry;
+    }
+
+    function isInSilentCooldown() {
+      const lastSpun = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+      if (!lastSpun) return false;
+      return Date.now() - lastSpun < COOLDOWN_MS;
+    }
+
+    function drawWheel() {
+      ctx.clearRect(0, 0, size, size);
+
+      SLICES.forEach((slice, index) => {
+        const startAngle = index * sliceAngle - Math.PI / 2;
+        const endAngle = startAngle + sliceAngle;
+        const isEven = index % 2 === 0;
+
+        ctx.beginPath();
+        ctx.moveTo(radius, radius);
+        ctx.arc(radius, radius, radius - 2, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = isEven ? "#111111" : "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = isEven ? "#ffffff" : "#111111";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(radius, radius);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = isEven ? "#ffffff" : "#111111";
+        ctx.font = '700 12px "Montserrat", sans-serif';
+        ctx.fillText(slice.label, radius - 14, 0);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(radius, radius, 20, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#111111";
+      ctx.stroke();
+
+      ctx.fillStyle = "#111111";
+      ctx.font = '700 10px "Montserrat", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("T&G", radius, radius);
+    }
+
+    function openSpinWheel() {
+      overlay.hidden = false;
+      document.body.style.overflow = "hidden";
+      statusEl.textContent = "";
+    }
+
+    function closeSpinWheel() {
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (isSpinning) return;
+
+      const phone = normalizePhone(phoneInput.value);
+      if (phone.length < 10) {
+        statusEl.textContent = "Please enter a valid 10-digit mobile number.";
+        return;
       }
 
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(drawWheel);
+      if (isInSilentCooldown()) {
+        statusEl.textContent = "Please try again shortly.";
+        return;
       }
-      drawWheel();
 
-      if (OPEN_AS_OPENING_SCREEN) {
-        openSpinWheel();
-      }
-    })();
-  </script>
+      isSpinning = true;
+      spinBtn.disabled = true;
+      phoneInput.disabled = true;
+      localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+
+      const sliceDeg = 360 / SLICES.length;
+      const winningIndex = Math.floor(Math.random() * SLICES.length);
+      const centerDeg = winningIndex * sliceDeg + sliceDeg / 2;
+      const normalized = ((currentRotation % 360) + 360) % 360;
+      const targetMod = (360 - centerDeg + 360) % 360;
+      let delta = targetMod - normalized;
+      if (delta < 0) delta += 360;
+
+      currentRotation += 360 * 5 + delta;
+      statusEl.textContent = "Spinning...";
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        isSpinning = false;
+        spinBtn.disabled = false;
+        phoneInput.disabled = false;
+
+        const wonSlice = SLICES[winningIndex];
+        const dailyRecord = recordDailyOffer(phone, wonSlice);
+        statusEl.textContent = `You won ${wonSlice.label}. Highest today for ${phone}: ${dailyRecord.highestLabel}.`;
+      }, 4250);
+    });
+
+    if (navBtn) {
+      navBtn.addEventListener("click", openSpinWheel);
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeSpinWheel);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawWheel);
+    }
+    drawWheel();
+
+    if (OPEN_AS_OPENING_SCREEN) {
+      openSpinWheel();
+    }
+  })();
+</script>
 
   <!-- Add this inside your <head> if not already present -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
