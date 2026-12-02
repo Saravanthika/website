@@ -80,17 +80,25 @@
       gap: 12px;
     }
 
+    /* Pure gleaming gold Back to Home link */
     .back-link {
-      color: var(--text-muted);
+      background: linear-gradient(120deg, #fff3c4 0%, #f5d687 28%, #d4af37 55%, #fff0b8 78%, #c59b27 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       text-decoration: none;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      transition: color 0.2s ease;
+      filter: drop-shadow(0 0 10px rgba(245, 214, 135, 0.55));
+      transition: filter 0.25s ease, transform 0.2s ease;
+      display: inline-block;
     }
 
     .back-link:hover {
-      color: var(--gold);
+      filter: drop-shadow(0 0 16px rgba(255, 232, 150, 0.9)) brightness(1.12);
+      transform: translateX(-2px);
     }
 
     .header-block {
@@ -185,7 +193,7 @@
       font-family: inherit;
       font-size: 0.86rem;
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .option-btn:hover {
@@ -194,10 +202,11 @@
     }
 
     .option-btn.selected {
-      background: rgba(214, 179, 106, 0.16);
-      border-color: var(--gold);
-      color: var(--gold-bright);
-      font-weight: 600;
+      background: linear-gradient(135deg, #f5d687 0%, #d4af37 55%, #c59b27 100%);
+      border-color: #fff0b8;
+      color: #0b0b0b;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
     }
 
     .helper-text {
@@ -562,7 +571,7 @@
         hintEl = document.createElement("p");
         hintEl.id = "removeServiceHint";
         hintEl.className = "remove-hint";
-        hintEl.innerHTML = "Click services below to add as many as you want. <strong>Double-click</strong> any selected service to remove it.";
+        hintEl.innerHTML = "Click services below to add or click again to remove.";
 
         hiddenInput = document.createElement("input");
         hiddenInput.type = "hidden";
@@ -594,6 +603,16 @@
         highlightActiveButtons();
       }
 
+      function toggleService(serviceName) {
+        const clean = (serviceName || "").trim();
+        if (!clean) return;
+        if (selectedServices.includes(clean)) {
+          removeService(clean);
+        } else {
+          addService(clean);
+        }
+      }
+
       function highlightActiveButtons() {
         if (!serviceContainer) return;
         serviceContainer.querySelectorAll(".option-btn").forEach((b) => {
@@ -616,9 +635,9 @@
             const chip = document.createElement("span");
             chip.className = "selected-chip";
             chip.textContent = serviceName;
-            chip.title = "Double-click to remove";
+            chip.title = "Click to remove";
 
-            chip.addEventListener("dblclick", function () {
+            chip.addEventListener("click", function () {
               removeService(serviceName);
             });
 
@@ -648,7 +667,7 @@
           }
 
           btn.addEventListener("click", () => {
-            addService(serviceName);
+            toggleService(serviceName);
           });
 
           serviceContainer.appendChild(btn);
@@ -793,7 +812,6 @@
     })();
   </script>
 
-<!-- Your existing booking.html <script>...</script> block ends here -->
   <script>
     (function () {
       const DAILY_OFFERS_KEY = "tg_rs_puram_daily_won_offers_v1";
@@ -886,7 +904,5 @@
       syncAppliedOffer();
     })();
   </script>
-</body>
-
 </body>
 </html>
