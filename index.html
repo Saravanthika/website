@@ -404,7 +404,7 @@
       padding: clamp(7px, 1.4vw, 10px) clamp(12px, 2.2vw, 18px) !important;
     }
 
-    /* Responsive Train Banner (Clipped safely so mobile never zooms out) */
+    /* Responsive Train Banner */
     .neat-rotator-section {
       position: relative;
       width: 100%;
@@ -586,7 +586,7 @@
       }
     }
 
-    /* Multi-Device Spin Wheel Overlay (Mobile, Tablet, Laptop & Desktop) */
+    /* Multi-Device Spin Wheel Overlay */
     .tg-spin-overlay[hidden] {
       display: none !important;
     }
@@ -681,7 +681,6 @@
       line-height: 1.45;
     }
 
-    /* Fluid square wheel box: big on phone, tablet, laptop & desktop without clipping */
     .tg-spin-wheel-box {
       position: relative;
       width: min(82vw, 48vh, 410px);
@@ -929,7 +928,7 @@
       </div>
       <p class="tg-spin-eyebrow">TONI&amp;GUY R.S. Puram</p>
       <h2 id="tgOpeningSpinTitle" class="tg-spin-heading">Spin &amp; Win</h2>
-      <p class="tg-spin-sub">Enter your mobile number to spin and win your best offer today.</p>
+      <p class="tg-spin-sub">Enter your 10-digit mobile number to spin and win your best offer today.</p>
 
       <div class="tg-spin-wheel-box">
         <div class="tg-spin-arrow" aria-hidden="true"></div>
@@ -944,7 +943,7 @@
           placeholder="Enter 10-digit mobile number"
           aria-label="Enter mobile number"
           inputmode="numeric"
-          maxlength="15"
+          maxlength="10"
           autocomplete="tel"
           required
         />
@@ -1006,10 +1005,14 @@
         return `${y}-${m}-${d}`;
       }
 
-      function normalizePhone(raw) {
+      function getStrictTenDigitPhone(raw) {
         const digits = (raw || "").replace(/\D/g, "");
-        return digits.length > 10 ? digits.slice(-10) : digits;
+        return digits.length > 9 && digits.length < 11 ? digits : "";
       }
+
+      phoneInput.addEventListener("input", () => {
+        phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+      });
 
       function getDailyOffersMap() {
         try {
@@ -1114,9 +1117,9 @@
         e.preventDefault();
         if (isSpinning) return;
 
-        const phone = normalizePhone(phoneInput.value);
-        if (phone.length < 10) {
-          statusEl.textContent = "Please enter a valid 10-digit mobile number.";
+        const phone = getStrictTenDigitPhone(phoneInput.value);
+        if (!phone) {
+          statusEl.textContent = "Please enter an exact 10-digit mobile number.";
           return;
         }
 
