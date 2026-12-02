@@ -44,24 +44,28 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 28px;
-      padding: 28px;
+      gap: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100vw;
+      height: 100vh;
     }
 
     .tg-bg-tile {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.08;
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      overflow: hidden;
+      opacity: 0.35;
     }
 
     .tg-bg-tile img {
-      max-width: 110px;
-      max-height: 110px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      filter: grayscale(100%) brightness(1.4);
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: cover !important;
+      display: block;
       user-select: none;
     }
 
@@ -335,13 +339,8 @@
       .tg-bg-twelve-grid {
         grid-template-columns: repeat(3, 1fr);
         grid-template-rows: repeat(4, 1fr);
-        gap: 16px;
-        padding: 16px;
-      }
-
-      .tg-bg-tile img {
-        max-width: 78px;
-        max-height: 78px;
+        gap: 0 !important;
+        padding: 0 !important;
       }
 
       .booking-panel {
@@ -371,49 +370,6 @@
   <span class="tg-bg-tile"><img src="images/TG.png" alt="" /></span>
 </div>
 
-<style>
-  .tg-bg-twelve-grid {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 100vw;
-    height: 100vh;
-  }
-
-  .tg-bg-tile {
-    display: block;
-    width: 100% !important;
-    height: 100% !important;
-    overflow: hidden;
-    opacity: 0.35;
-  }
-
-  .tg-bg-tile img {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: cover !important;
-    display: block;
-    user-select: none;
-  }
-
-  @media (max-width: 680px) {
-    .tg-bg-twelve-grid {
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      gap: 0 !important;
-      padding: 0 !important;
-    }
-  }
-</style>
   <main class="booking-wrap">
     <div class="top-bar">
       <a href="index.html" class="back-link">&larr; Back to Home</a>
@@ -458,7 +414,7 @@
         <p class="step-label">4 &middot; Your Details</p>
         <div class="details-row">
           <input type="text" id="customerName" class="field-input" placeholder="Full name *" required />
-          <input type="tel" id="customerPhone" class="field-input" placeholder="Mobile number *" required />
+          <input type="tel" id="customerPhone" class="field-input" placeholder="Mobile number (10 digits) *" maxlength="10" inputmode="numeric" required />
         </div>
         <input type="text" id="customerNotes" class="field-input" placeholder="Anything we should know? (optional)" />
         <p class="error-msg" id="formError" role="alert"></p>
@@ -557,6 +513,17 @@
       const notesInput = document.getElementById("customerNotes");
       const errorEl = document.getElementById("formError");
       const confirmBtn = document.getElementById("confirmWhatsappBtn");
+
+      function getStrictTenDigitPhone(raw) {
+        const digits = (raw || "").replace(/\D/g, "");
+        return digits.length > 9 && digits.length < 11 ? digits : "";
+      }
+
+      if (phoneInput) {
+        phoneInput.addEventListener("input", () => {
+          phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+        });
+      }
 
       let trayEl = document.getElementById("selectedServicesTray");
       let hintEl = document.getElementById("removeServiceHint");
@@ -748,7 +715,7 @@
       if (confirmBtn) {
         confirmBtn.addEventListener("click", () => {
           const name = nameInput ? nameInput.value.trim() : "";
-          const phone = phoneInput ? phoneInput.value.trim() : "";
+          const validPhone = phoneInput ? getStrictTenDigitPhone(phoneInput.value) : "";
           const notes = notesInput ? notesInput.value.trim() : "";
 
           if (selectedServices.length === 0) {
@@ -763,8 +730,8 @@
             if (errorEl) errorEl.textContent = "Please choose a time slot.";
             return;
           }
-          if (!name || !phone) {
-            if (errorEl) errorEl.textContent = "Please enter your full name and mobile number.";
+          if (!name || !validPhone) {
+            if (errorEl) errorEl.textContent = "Please enter your full name and an exact 10-digit mobile number.";
             return;
           }
 
@@ -775,7 +742,7 @@
             `Date: ${selectedDateLabel}`,
             `Time: ${selectedTime}`,
             `Name: ${name}`,
-            `Mobile: ${phone}`
+            `Mobile: ${validPhone}`
           ];
           if (notes) {
             lines.push(`Notes: ${notes}`);
@@ -829,14 +796,14 @@
         return `${y}-${m}-${d}`;
       }
 
-      function normalizePhone(raw) {
+      function getStrictTenDigitPhone(raw) {
         const digits = (raw || "").replace(/\D/g, "");
-        return digits.length > 10 ? digits.slice(-10) : digits;
+        return digits.length > 9 && digits.length < 11 ? digits : "";
       }
 
       function getHighestOfferToday(rawPhone) {
-        const phone = normalizePhone(rawPhone);
-        if (phone.length < 10) return null;
+        const phone = getStrictTenDigitPhone(rawPhone);
+        if (!phone) return null;
 
         try {
           const store = JSON.parse(localStorage.getItem(DAILY_OFFERS_KEY) || "{}");
