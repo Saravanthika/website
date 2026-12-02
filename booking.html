@@ -792,5 +792,101 @@
       buildWeekDates();
     })();
   </script>
+
+<!-- Your existing booking.html <script>...</script> block ends here -->
+  <script>
+    (function () {
+      const DAILY_OFFERS_KEY = "tg_rs_puram_daily_won_offers_v1";
+      const phoneInput = document.getElementById("customerPhone");
+      const panel = document.querySelector(".booking-panel");
+      const confirmBtn = document.getElementById("confirmWhatsappBtn");
+
+      if (!phoneInput || !panel) return;
+
+      function getTodayKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function normalizePhone(raw) {
+        const digits = (raw || "").replace(/\D/g, "");
+        return digits.length > 10 ? digits.slice(-10) : digits;
+      }
+
+      function getHighestOfferToday(rawPhone) {
+        const phone = normalizePhone(rawPhone);
+        if (phone.length < 10) return null;
+
+        try {
+          const store = JSON.parse(localStorage.getItem(DAILY_OFFERS_KEY) || "{}");
+          const todayMap = store[getTodayKey()] || {};
+          return todayMap[phone] || null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      const banner = document.createElement("div");
+      banner.id = "tgAppliedOfferBanner";
+      banner.style.cssText =
+        "display:none;margin-bottom:18px;padding:12px 16px;border:1px solid rgba(214,179,106,0.65);background:rgba(214,179,106,0.14);color:#e5c682;font-size:0.88rem;font-weight:600;";
+      panel.insertBefore(banner, panel.firstChild);
+
+      let activeAppliedOffer = null;
+
+      function syncAppliedOffer() {
+        const record = getHighestOfferToday(phoneInput.value);
+        activeAppliedOffer = record;
+        if (record && record.highestLabel) {
+          banner.style.display = "block";
+          banner.textContent = `Highest won offer today for ${record.phone} applied: ${record.highestLabel}`;
+        } else {
+          banner.style.display = "none";
+          banner.textContent = "";
+        }
+      }
+
+      phoneInput.addEventListener("input", syncAppliedOffer);
+      phoneInput.addEventListener("change", syncAppliedOffer);
+
+      if (confirmBtn) {
+        confirmBtn.addEventListener(
+          "click",
+          () => {
+            syncAppliedOffer();
+            if (activeAppliedOffer && activeAppliedOffer.highestLabel) {
+              const originalOpen = window.open;
+              window.open = function (url, target, features) {
+                try {
+                  const parsed = new URL(url);
+                  const currentText = parsed.searchParams.get("text") || "";
+                  if (!currentText.includes("Applied Offer:")) {
+                    parsed.searchParams.set(
+                      "text",
+                      `${currentText}\nApplied Offer (Highest Today): ${activeAppliedOffer.highestLabel}`
+                    );
+                  }
+                  return originalOpen.call(window, parsed.toString(), target, features);
+                } catch (err) {
+                  return originalOpen.call(window, url, target, features);
+                }
+              };
+              setTimeout(() => {
+                window.open = originalOpen;
+              }, 0);
+            }
+          },
+          true
+        );
+      }
+
+      syncAppliedOffer();
+    })();
+  </script>
+</body>
+
 </body>
 </html>
