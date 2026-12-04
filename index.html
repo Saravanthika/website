@@ -1064,7 +1064,55 @@
     }
 
   
+    /* Hero Top Lockup: Bold Gold TONI & GUY + Little Silver RS Puram */
+    .hero-brand-lockup {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px 14px;
+      margin: 0 0 12px;
+      line-height: 1.05;
+    }
 
+    .hero-tg-gold {
+      font-family: "Montserrat", sans-serif !important;
+      font-weight: 900 !important;
+      font-size: clamp(1.9rem, 4.6vw, 3.35rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(
+        125deg,
+        #fff6cc 0%,
+        #f5d687 26%,
+        #d4af37 52%,
+        #fff1b8 76%,
+        #b88a1e 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      filter: drop-shadow(0 3px 12px rgba(212, 175, 55, 0.45));
+    }
+
+    .hero-rspuram-silver {
+      font-family: "Montserrat", sans-serif !important;
+      font-weight: 700 !important;
+      font-size: clamp(0.85rem, 1.7vw, 1.15rem);
+      letter-spacing: 0.14em;
+      background: linear-gradient(
+        120deg,
+        #ffffff 0%,
+        #cfd6df 35%,
+        #f8fafc 58%,
+        #9aa3b0 82%,
+        #ffffff 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+    }
   </style>
 </head>
 <body>
@@ -1449,6 +1497,10 @@
         <img src="images/slide2.png" alt="TONI&amp;GUY R.S. Puram Coimbatore salon interior" class="slide-img" />
         <div class="slide-overlay"></div>
         <div class="slide-content">
+          <div class="hero-brand-lockup" aria-label="TONI & GUY RS Puram">
+            <span class="hero-tg-gold">TONI &amp; GUY</span>
+            <span class="hero-rspuram-silver">RS Puram</span>
+          </div>
           <h1 class="slide-headline">&ldquo;Step In for Signature Styling&rdquo;</h1>
           <p class="slide-subtext">
             South India&rsquo;s first TONI&amp;GUY franchise salon&mdash;combining technical artistry with attentive care.
