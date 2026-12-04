@@ -1113,9 +1113,13 @@
       color: transparent !important;
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
     }
-
-    /* Bright Gleaming Silver for "Step In for Signature Styling" */
+    /* Bright Gleaming Silver for "Step In for Signature Styling" with Full Descender Room */
     .hero-slider .slide-headline {
+      display: inline-block;
+      line-height: 1.42 !important;
+      padding-top: 0.14em !important;
+      padding-bottom: 0.28em !important;
+      overflow: visible !important;
       background: linear-gradient(
         115deg,
         #ffffff 0%,
@@ -1133,6 +1137,10 @@
         drop-shadow(0 3px 10px rgba(0, 0, 0, 0.85)) !important;
     }
 
+    .hero-slider .slide-content {
+      overflow: visible !important;
+    }
+    
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;500;600;700;900&family=Pacifico&family=Shadows+Into+Light&display=swap" rel="stylesheet">
 </head>
